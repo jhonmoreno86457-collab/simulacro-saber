@@ -331,6 +331,34 @@ blockquote{margin:.7em 0;padding:.4em 0 .4em 14px;border-left:3px solid var(--li
 }
 @media (min-width:560px){ .ops.letters .op{flex:0 1 90px} }
 
+
+.simlist2{display:flex;flex-direction:column;gap:10px}
+.scard{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:12px 14px;animation:popin .45s cubic-bezier(.2,1.4,.4,1) both}
+.scard:nth-child(2){animation-delay:.06s}.scard:nth-child(3){animation-delay:.12s}.scard:nth-child(4){animation-delay:.18s}.scard:nth-child(5){animation-delay:.24s}
+.scard.now{border:2px solid var(--river);box-shadow:0 6px 18px rgba(14,90,82,.18)}
+.scard.lock{opacity:.6}
+.shead{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.shead .nm{flex:1;display:flex;flex-direction:column}.shead .nm small{color:var(--na)}
+.sn.now{background:var(--river);color:#fff}
+.scard .dots{margin:10px 0 6px}
+.retrob{display:block;width:100%;margin-top:10px;border-radius:12px;border:1px dashed var(--sun);background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:10px;text-align:left}
+.retrob.ok{border-style:solid;background:rgba(217,138,18,.12)}
+.progcard{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(135deg,var(--card),rgba(14,90,82,.12));border:2px solid var(--river);border-radius:20px;padding:14px;transition:transform .15s}
+.progcard:active{transform:scale(.98)}
+.pc-top{display:flex;align-items:center;gap:12px}.pc-ic{font-size:30px}.pc-t{flex:1;display:flex;flex-direction:column}.pc-t b{font-size:1.15em}.pc-t small{color:var(--na)}
+.pc-go{font-weight:800;color:var(--river);white-space:nowrap}
+.minich{width:100%;height:auto;margin-top:8px}
+.chart{width:100%;height:auto;margin-top:10px}.donut{width:130px;height:130px;flex:none}
+.rprog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 4px}.rprog span{display:block;height:100%;background:var(--sun);transition:width .4s}
+.rcon h2{margin:.2em 0}.tq{margin:.4em 0 .6em}
+.fb{font-weight:800;margin-top:10px}.fb{display:flex;align-items:center;gap:10px}.fb::before{content:'';flex:none;width:36px;height:36px;background-size:contain;background-repeat:no-repeat;background-position:center;animation:popin .4s cubic-bezier(.2,1.6,.4,1) both}.fb.ok::before{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABDCAMAAAAI9LO2AAAAwFBMVEXc7uBg0X5pzoWR2aS378czmWY//38A//9/v79l03952JJkzoGQ3KX//wAAAABDxGdP0nT8/vw+w2N01I551ZJ//39o0oV/v38/v3+U26iF2Jyq/6oA/wBVqlUAfwAAqlVVqqp/f39mzGak4rZV/6qN26JXzHet4bpj0YG15cLH6dEAqgA/vz9V/1WC2Zql3rPQ6dba9OVjzoGm3bYAf38Avz8zzGZhzn5+1ZaF1pyS3aiK3KGe4LGqqqoA/1UA/39C3fx/AAAAQHRSTlMb26wtKQUEAQQ6KO3FAQD9/Ab8q5IC0AQEVW8DAQMCAwMCBUcDbNAw5CwmAwQDjFEZGc0uAgQF6ntZKYdCAwMCoxK3LwAAAvVJREFUeNql12lj2jAMBmB67N5eWwl2OMIRoFAopUC7deva9f//qylcUWghscm3EvJUlmwpVHDCRTXgMlRKhXNUTnBawDhlVKBtxR8ybVBV6SCVlA69IV7VldZqcwXKE6IYk3DH+EODNBylToYiVMJNcjaXV47oJ/rXuXiUtuQOJUBD5RlVJfd91ATllhUww4hzRBHmNr+scAJMnSOqYWRlsbR95g+J77hBPdTz4cwIt8nqlgtEUzRkerTtA93NTQeIbrhc0uFarVblCFEHf3O7sJGWEM4Qx1OVztmzCMcB4niko+0EH3NfKAnRP+kEOiTeUR4QH6+cU82q5QR9amEmnQZiAw+Ie3zOuUKH4AP9knUPdJ0/gA9kuBsK544PihcU4Y90+u87xVDE5zRz1CGnEGriXnaNOxh4QV3QmSrMTzGUtMkqWS8DL+hHBDEFef/04Af1uJFlTuOYcxRqyoLx+foAP4gwEU6IW/KDcolWltpHnSNQTSb6mo4U7DgUiUQHeoQXFEKxaRl6+1o32k2MdAN9RiFkNkd8r9WLBOnZfl99D+I5+fTlKyE5mCAu2JSKofUwtxfpW5hYmBjNw6KCraHx4/rr92LamTaJ0fMk5+BhKNwWeAHKznwoT0ZUZkBUhtsnlrRt6bfcE3fOOf/pBvFhWv9rai+U2IllEpRCS9lumutM7yqWtrImykF1sX9Xm2qAunoTZQmIZ3H2OkgtQks01yW9UlnoBlZWaNDM3unT2VNyYQyZeC5+mkyQLHwWli7tBf1scRZiqUPqkAPE5yp7Vl9RFlDdIaBVG+lkJz349l2kfgAniI/GWAVq7wrU6M3LVGGHrOG33oc40zW4Qrx97D6kLuPEGeLFjfYW5xrQtvlHcoOvrnlsfCB6oOsgH1AXPtBqPMuALhwDyubaAOfy1xw68IS6GItJX48HvhCmMt8EeEPmYbHbAu4rk7M/2u3vspPjAERme/IfKaYTIM73ujNxYzQ4BeLHx+FwGN57OPgPzB8hiRh/PPIAAAAASUVORK5CYII=)}.fb.bad::before{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAwFBMVEX50c31nZbzm5O0ah/TKyvuYFXwZlvqjnr6xrz/AP/ra2IAAADrQzX9/v7wVUf+VVT9fn7/AADtVkr/Pz/vZFiqVVXvY1fyTkDqPzDtZVnwdmzsZlvzmJH3t7LsSzzveW/xeG/wg3q/Pz/ubWLxlo7/qlWxAADtWUzvbWHvdmzsVknsYlTyjYf2qqrpW1HsbGH/fwDvhnz57Oz//wB/AAB/f3/pWEz/fz/xtrDc///tSj3/VQDrW07ugnr0gXfxopxayx4+AAAAQHRSTlMdG1gDBpnQDBkBNAD+BPQDAwHRBLQDyvf9k45rLxXMTHNxBJBHAwOLrjSrTEgNLnACLREBAgJxBCcHtANWTYIw9BjaTQAAA5lJREFUeNqtmIlyozAMht1r211hgw2F5r7P5mjS+9ju+7/VGpoSjCVCmGqm00xxP2RZ+iWHQVXrA8xqSghVawJwYOTC677v+y6nngJ4E8dxbvRPVOPAKZAndx/c38hT3ge+dvYW8DEjX9jsDgb1hX7uWU9d/TR0slYjtuZCMxDJCtHl8f9lTb4DrwvHtBkKWsJfkew+jkG4hGdj0wCL0MnbnKH7WmRfqFbwnsZcuvA6EBbHiRDQveTKXHWbBkr/mrV3zhomENAZ9PLL6jwOfxw73kPcIUAeBNa6aRxy6QObOk5ZkE4uZS9UHvgP0BEEx1E2SMJlG1v5B/jEIa1R1iNtH3Oa014iMZJIjA6YOMEyuw+nx3KacI2AuOS/jsLUt3AHeGYPRXlO+C/JU4bXfqcsJtJFPY4LiBEqsmqX4sw38JXzlEK6cFni6KIGgL+rZ1IhEc1BoiNT1SM1W7+oV0gSn6/g79fT4s/HsWKQ9rYxRZgGAT+HNcm50HE0OkyBRxLqEbWtHri5nsAKOTeUQwNTx4tOTXOKQv0Eo1Ig7fe8+OxXuS7FqCw6wHFUy+ycjOAczuuAG8fGcE4ZHekZm8P0yOVhCc6NeMlujmHnXiupRNnNMaQyJmXFqJHZHLP9GRCagfytSVf/M3RxzuRU2Hke7FTNBnmEdkQ1sCeCeCxKSSZoRMl+F8Y+1u4U9zCF9KApiKhK+fhwgshT5zvezOBsFcHx72MdX2EpIC2QHsYCipMs8KFhK9NwJwMs2zkGeOdKs0UiKT8FmQON4gkUjbOfacFWNokreDRAHrwIfF/j7Kna1XP75TBLA4RXagPODd1siQOgPhLIZKL3pdmB18Wga5jhHHmfK0XLpU4WxM9aChVBya2hoGaNs3wPclHpUNy+0NxJt+D48RLTA52LzSlPhky2dkoSg/gDdmJRB+OArtJgf4cQi2+nWfISrBeus7OGOT6nA084TF8WX+zusVQMCE4y8JxO9WVWBL3MXY4RkVZbyQvGAuCtqy1kBxumP2+QVoMGeh/x5KRkn2fbkcRuDHXkJmt6pc3s/SNsFA45eU+njN0hDonWIYcQEObQR2GACBDi0Bt58kWgodX3os3xG9OgC0SFK3CAKSuFmKwEatsp5MJPeJTqwrGg0JqgKzkE7PNnHALGRE7u+9W+Kctldnvp8YogL6vByvvqv5U8cuF2d3JRcAIeVAZp0rIbKKFqC91tKn+b+B/i8AQPLIHgfgAAAABJRU5ErkJggg==)}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.op.key{border-color:var(--ok);background:rgba(27,116,69,.12)}.op.mine{border-color:var(--bad);background:rgba(178,58,36,.10)}
+.retrofin{text-align:center}.retrofin .stars{font-size:40px;letter-spacing:6px;animation:popin .6s both}.retrofin .big{font-size:3em;font-weight:800}
+.retroban{border-color:var(--sun)}
+.pop{animation:popin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.scard,.pop,.retrofin .stars{animation:none}}
 /* mensajes, créditos, barras de progreso */
 .motiv{font-weight:600;color:var(--river)}
 .hero .motiv{margin-top:.4em}
@@ -1420,7 +1448,7 @@ const CONFIG = {
   pdfLocal: 'cuadernillo-lectura-critica-2026.pdf',
   pdfLC: 'https://www.icfes.gov.co/wp-content/uploads/2026/03/16-feb-cuadernillo-de-preguntas-lectura-critica-saber-11-2026.pdf',
   porArea: 10,
-  version: 'Versión 2.0 · diciembre de 2026',
+  version: 'Versión 2.2 · diciembre de 2026',
   autor: 'Jhon Carlos Moreno Soto',
   autorRol: 'Docente de Matemáticas · Institución Educativa Carpintero, Barrancominas (Guainía)'
 };
@@ -1799,8 +1827,6 @@ VIEWS.panel = function(){
   const sim = p.cur; const T = p.test;
   const nSim = sim ? sim.n : (p.hist || []).length + 1;
   const HH = p.hist || [];
-  const last = HH[HH.length - 1];
-  const prev = HH[HH.length - 2];
   let html = topbar('<button class="tbtn" data-act="home" aria-label="Cambiar de estudiante">Cambiar</button>');
   html += `<section class="hero"><p class="eyebrow">${esc([gradoTxt(p.grade), p.school].filter(Boolean).join(' · '))}</p><h1>Hola, ${esc(firstName(p.name))}</h1><p class="motiv">${esc(V.saludo || (V.saludo = pick(MOT_SALUDO)))}</p></section>` + (T ? '' : installBanner());
   if (T) {
@@ -1810,27 +1836,29 @@ VIEWS.panel = function(){
   }
   const done = sim ? areasDone(sim) : 0;
   const nextA = sim ? (AREAS.find(a => !sim.areas[a.id]) || AREAS[0]) : AREAS[0];
-  const btnTxt = T ? 'Continuar' : (done ? 'Seguir con ' + nextA.nombre : 'Empezar el simulacro ' + nSim);
-  html += `<div class="card mt simcard"><p class="eyebrow">${sim ? 'En curso · empezó ' + cuando(sim.start) : 'Tu próximo simulacro'}</p>
-    <h2 class="simtit">Simulacro ${nSim}</h2>
-    <div class="dots" aria-label="${done} de 5 áreas hechas">${AREAS.map(a => `<span class="dot ${sim && sim.areas[a.id] ? 'ok' : (T && T.area === a.id ? 'run' : '')}" title="${a.nombre}">${a.corto}</span>`).join('')}</div>
-    <p class="mini">${done ? done + ' de 5 áreas hechas · ' + simTotal(sim) + ' puntos hasta ahora.' : 'Son 5 áreas de ' + CONFIG.porArea + ' preguntas, una después de otra. Antes de empezar verás un video corto con consejos.'}</p>
-    <button class="btn block" data-act="simGo">${esc(btnTxt)}</button>
-    ${(p.vistos || {})[nSim] && CONFIG.videos[nSim] ? `<p class="mini" style="text-align:center;margin-top:8px"><button class="link" data-act="verVideo" data-n="${nSim}">Ver otra vez el video de consejos</button></p>` : ''}</div>`;
+  const btnTxt = T ? 'Continuar' : (done ? 'Seguir con ' + nextA.nombre : 'Empezar');
   const shown = Math.max(5, nSim);
-  html += '<div class="simlist mt">' + Array.from({length:shown}, (_, i) => i + 1).map(k => {
+  html += '<h2 class="mt2">Mis simulacros</h2><div class="simlist2 mt">' + Array.from({length:shown}, (_, i) => i + 1).map(k => {
     const h = HH[k - 1];
-    if (h) return `<button class="srow" data-act="simResult" data-sim="${h.id}"><span class="sn ok">${k}</span><span class="nm"><b>Simulacro ${k}</b><small>Terminado ${cuando(h.end)}</small></span><span class="st done">${h.total}/50</span></button>`;
-    if (k === nSim) return '';
-    return `<div class="srow lock"><span class="sn">${k}</span><span class="nm"><b>Simulacro ${k}</b><small>Se abre cuando termines el ${k - 1}</small></span><span class="st pend">🔒</span></div>`;
+    if (h) {
+      const R = h.retro; const rp = R && R.done ? retroPts(h) : null; const nr = retroPick(h).length;
+      return `<div class="scard done"><button class="shead" data-act="simResult" data-sim="${h.id}"><span class="sn ok">✓</span><span class="nm"><b>Simulacro ${k}</b><small>Terminado ${cuando(h.end)}</small></span><span class="st done">${h.total}/50</span></button>
+      ${nr ? (rp ? `<button class="retrob ok" data-act="rtOpen" data-sim="${h.id}">⭐ Retroalimentación: ${rp.pts} de ${rp.max} puntos extra</button>` : `<button class="retrob" data-act="rtOpen" data-sim="${h.id}">✨ Hacer la retroalimentación · gana hasta ${nr * 2} puntos extra</button>`) : ''}</div>`;
+    }
+    if (k === nSim) return `<div class="scard now"><div class="shead"><span class="sn now">${k}</span><span class="nm"><b>Simulacro ${k}</b><small>${sim ? 'En curso · empezó ' + cuando(sim.start) : 'Listo para empezar'}</small></span></div>
+      <div class="dots" aria-label="${done} de 5 áreas hechas">${AREAS.map(a => `<span class="dot ${sim && sim.areas[a.id] ? 'ok' : (T && T.area === a.id ? 'run' : '')}" title="${a.nombre}">${a.corto}</span>`).join('')}</div>
+      <p class="mini">${done ? done + ' de 5 áreas hechas · ' + simTotal(sim) + ' puntos hasta ahora.' : 'Son 5 áreas de ' + CONFIG.porArea + ' preguntas. Antes de empezar verás un video corto con consejos.'}</p>
+      <button class="btn block" data-act="simGo">${esc(btnTxt)}</button>
+      ${(p.vistos || {})[nSim] && CONFIG.videos[nSim] ? `<p class="mini" style="text-align:center;margin-top:8px"><button class="link" data-act="verVideo" data-n="${nSim}">Ver otra vez el video de consejos</button></p>` : ''}</div>`;
+    return `<div class="scard lock"><div class="shead"><span class="sn">${k}</span><span class="nm"><b>Simulacro ${k}</b><small>Se abre cuando termines el ${k - 1}</small></span><span class="st pend">🔒</span></div></div>`;
   }).join('') + '</div>';
   if (sim && done) html += `<p class="mini" style="margin-top:8px">¿Quieres revisar tus respuestas? <button class="link" data-act="simDetail" data-sim="${sim.id}">Ver las áreas hechas</button></p>`;
-  if (last) {
-    const d = prev ? last.total - prev.total : null;
-    html += `<div class="card mt"><p class="eyebrow">Último simulacro · terminado ${cuando(last.end)}</p><div class="row"><span class="total">${last.total}<small> /50</small></span>${d != null ? deltaPill(d, ' desde el anterior') : ''}<span class="sp"></span><button class="btn sec" data-act="simResult" data-sim="${last.id}">Ver resultado</button></div></div>`;
-  }
+  // Mi progreso
+  const tot = HH.map(x => x.total); const best = tot.length ? Math.max.apply(null, tot) : 0;
+  const extra = HH.reduce((s, x) => s + (x.retro && x.retro.done ? retroPts(x).pts : 0), 0);
+  html += `<button class="progcard mt2" data-act="progress"><div class="pc-top"><span class="pc-ic">📈</span><span class="pc-t"><b>Mi progreso</b><small>${HH.length ? HH.length + (HH.length === 1 ? ' simulacro' : ' simulacros') + ' · mejor ' + best + '/50' + (extra ? ' · ⭐ ' + extra + ' extra' : '') : 'Aquí verás tus gráficas cuando termines el primero'}</small></span><span class="pc-go">Ver gráficas ›</span></div>${HH.length ? miniChart(HH) : ''}</button>`;
+  const last = HH[HH.length - 1];
   html += `<div class="links mt">
-    <button data-act="progress">Mi progreso<span>›</span></button>
     ${last ? `<button data-act="qr" data-sim="${last.id}">Mi código para el profe<span>›</span></button>` : ''}
     <button data-act="backup">Copia de seguridad<span>›</span></button>
     ${installRow()}
@@ -2069,6 +2097,9 @@ VIEWS.simResult = function(){
   }).join('') + '</div></div>';
   const low = sorted.filter(a => sim.areas[a.id].sc < 10).slice(0, 2);
   if (low.length) h += `<div class="card mt"><h3>Para reforzar</h3><p>Tus áreas más bajas fueron <b>${low.map(a => a.nombre).join('</b> y <b>')}</b>. Revisa sus explicaciones antes del próximo simulacro.</p></div>`;
+  { const nr = retroPick(sim).length; const R = sim.retro;
+    if (nr) h += R && R.done ? `<div class="banner mt retroban ok"><div><b>⭐ Retroalimentación: ${retroPts(sim).pts} de ${retroPts(sim).max} puntos extra</b>Ya la hiciste. Puedes repasarla cuando quieras.</div><span class="sp"></span><button class="btn sec" data-act="rtOpen" data-sim="${sim.id}">Ver</button></div>`
+      : `<div class="banner mt retroban"><div><b>✨ Haz tu retroalimentación</b>Repasa ${nr} ${nr === 1 ? 'pregunta que fallaste' : 'preguntas que fallaste'} con una explicación y una mini trivia. Ganas hasta ${nr * 2} puntos extra.</div><span class="sp"></span><button class="btn" data-act="rtOpen" data-sim="${sim.id}">${R ? 'Seguir' : 'Empezar'}</button></div>`; }
   h += `<div class="banner mt qrban"><div><b>Muéstrale tu código al profe</b>Así queda registrado tu puntaje en la lista del curso.</div><span class="sp"></span><button class="btn" data-act="qr" data-sim="${sim.id}">Ver mi código</button></div>`;
   h += `<div class="stack mt2"><button class="btn block" data-act="progress">Ver mi progreso</button><button class="btn sec block" data-act="simDetail" data-sim="${sim.id}">Revisar las preguntas</button><button class="btn sec block" data-act="panel">Volver al panel</button></div>`;
   return h;
@@ -2101,10 +2132,11 @@ VIEWS.progress = function(){
   else if (d === 0) frase = `Empezaste con <b>${first.total}</b> puntos y ahora tienes <b>${last.total}</b>. Te has mantenido: revisa tus errores para subir.`;
   else frase = `Empezaste con <b>${first.total}</b> puntos y en el último sacaste <b>${last.total}</b>. ¡Ánimo! Revisa las explicaciones y vuelve a intentarlo.`;
   h += `<div class="card"><p class="big-frase">${frase}</p><p class="mini">Tu mejor resultado: <b>${best} de 50</b> · ${H.length} ${H.length === 1 ? 'simulacro terminado' : 'simulacros terminados'}</p></div>`;
+  { const C = countAns(H); const extra = H.reduce((s, x) => s + (x.retro && x.retro.done ? retroPts(x).pts : 0), 0);
+    h += `<div class="card mt"><h3>Puntaje por simulacro</h3><p class="mini">Cada columna es un simulacro (máximo 50).${extra ? ' Lo amarillo son tus puntos extra de la retroalimentación.' : ''}</p>${colChart(H)}</div>`;
+    h += `<div class="card mt"><h3>Cuántas preguntas acertaste</h3><div class="row" style="gap:16px;align-items:center">${donut(C.ok, C.bad, C.na)}<div><p><b style="color:var(--ok)">● ${C.ok}</b> correctas</p><p><b style="color:var(--bad)">● ${C.bad}</b> incorrectas</p><p><b style="color:var(--na)">● ${C.na}</b> sin responder</p>${extra ? `<p><b style="color:var(--sun)">⭐ ${extra}</b> puntos extra</p>` : ''}</div></div></div>`;
+    h += `<div class="card mt"><h3>Aciertos por área</h3><p class="mini">Tus últimos simulacros, área por área (de 10 preguntas).</p>${areaChart(H)}</div>`; }
   const vis = H.slice(-8), off = H.length - vis.length;
-  h += `<div class="card mt"><h3>Tus simulacros</h3><p class="mini">Cada barra es un simulacro completo. Mientras más larga, más puntos (el máximo es 50).</p><div class="bars" style="margin-top:12px">` +
-    vis.map((s, i) => { const last1 = i === vis.length - 1; return `<div class="bar"><span class="bn">Simulacro ${off + i + 1} · ${cuando(s.end)}</span><span class="bv">${s.total} de 50</span><span class="track"><span class="tot ${last1 ? 'last' : ''}" style="width:${s.total * 2}%"></span></span></div>`; }).join('') +
-    `</div>${H.length > vis.length ? `<p class="mini">Se muestran tus últimos ${vis.length} simulacros.</p>` : ''}</div>`;
   h += `<div class="card mt"><h3>${prevS ? 'Cómo te fue por área' : 'Tu último resultado por área'}</h3>${prevS ? '<p class="mini">Tu último simulacro comparado con el anterior.</p>' : ''}<div class="bars" style="margin-top:12px">` + AREAS.map(a => {
     const sc = last.areas[a.id].sc; const dd = prevS ? sc - prevS.areas[a.id].sc : null;
     const ch = dd == null ? '' : dd > 0 ? `<em class="up">subiste ${dd}</em>` : dd < 0 ? `<em class="down">bajaste ${-dd}</em>` : '<em class="same">igual</em>';
@@ -2257,13 +2289,13 @@ const QR_AREAS = ['mat', 'lc', 'soc', 'cie', 'ing'];
 function qrText(p, sim){
   const d = new Date(sim.end || Date.now()); const f = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   const clean = x => String(x || '').replace(/[|\n\r]/g, ' ').trim();
-  return ['SS1', clean(p.id), clean(p.name).slice(0, 60), p.grade || '', sim.n, f, QR_AREAS.map(a => sim.areas[a] ? sim.areas[a].sc : '').join(','), sim.end ? sim.total : ''].join('|');
+  return ['SS1', clean(p.id), clean(p.name).slice(0, 60), p.grade || '', sim.n, f, QR_AREAS.map(a => sim.areas[a] ? sim.areas[a].sc : '').join(','), sim.end ? sim.total : '', sim.retro && sim.retro.done ? retroPts(sim).pts + '/' + retroPts(sim).max : ''].join('|');
 }
 function parseQr(t){
   const x = String(t || '').split('|'); if (x[0] !== 'SS1' || x.length < 8) return null;
   const sc = x[6].split(',').map(v => v === '' ? null : Number(v));
   if (sc.length !== 5 || !x[2]) return null;
-  return {pid:x[1], name:x[2], grade:Number(x[3]) || null, n:Number(x[4]) || 0, date:x[5], sc, total:x[7] === '' ? null : Number(x[7])};
+  return {pid:x[1], name:x[2], grade:Number(x[3]) || null, n:Number(x[4]) || 0, date:x[5], sc, total:x[7] === '' ? null : Number(x[7]), retro:x[8] || ''};
 }
 VIEWS.qr = function(){
   const p = prof(); if (!p) return VIEWS.home();
@@ -2305,7 +2337,7 @@ VIEWS.docente = function(){
       const d = list.length > 1 && last.total != null && first.total != null ? last.total - first.total : null;
       h += `<div class="card docrow"><div class="row"><b>${esc(last.name)}</b><span class="sp"></span>${last.total != null ? `<span class="total">${last.total}<small> /50</small></span>` : ''}</div>
       <p class="mini">${list.length === 1 ? '1 simulacro' : list.length + ' simulacros'} · último: n.º ${last.n}${d != null ? ' · ' + (d > 0 ? 'subió ' + d : d < 0 ? 'bajó ' + (-d) : 'igual') + ' desde el primero' : ''}</p>
-      <p class="mini">${QR_AREAS.map((a, i) => AREA[a].corto + ' ' + (last.sc[i] == null ? '·' : last.sc[i])).join('  ')}</p></div>`;
+      <p class="mini">${QR_AREAS.map((a, i) => AREA[a].corto + ' ' + (last.sc[i] == null ? '·' : last.sc[i])).join('  ')}${last.retro ? ' · ⭐ retro ' + esc(last.retro) : ''}</p></div>`;
     });
     h += '</div>';
   });
@@ -2354,8 +2386,8 @@ function beep(){ try { const A = new (window.AudioContext || window.webkitAudioC
 function csvText(){
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   const fmt = f => f && f.length === 8 ? f.slice(6) + '/' + f.slice(4, 6) + '/' + f.slice(0, 4) : '';
-  const head = ['Grado', 'Estudiante', 'Simulacro', 'Fecha', 'Matemáticas', 'Lectura Crítica', 'Sociales y Ciudadanas', 'Ciencias Naturales', 'Inglés', 'Total de 50', 'Escaneado'];
-  const rows = docRows().map(r => [r.grade || '', r.name, r.n, fmt(r.date)].concat(r.sc.map(x => x == null ? '' : x)).concat([r.total == null ? '' : r.total, new Date(r.at).toLocaleString('es-CO')]));
+  const head = ['Grado', 'Estudiante', 'Simulacro', 'Fecha', 'Matemáticas', 'Lectura Crítica', 'Sociales y Ciudadanas', 'Ciencias Naturales', 'Inglés', 'Total de 50', 'Retroalimentación (puntos extra)', 'Escaneado'];
+  const rows = docRows().map(r => [r.grade || '', r.name, r.n, fmt(r.date)].concat(r.sc.map(x => x == null ? '' : x)).concat([r.total == null ? '' : r.total, r.retro || '', new Date(r.at).toLocaleString('es-CO')]));
   return '\ufeff' + [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n');
 }
 async function shareCsv(){
@@ -2385,7 +2417,144 @@ async function prefetchBank(){
 }
 
 /* ---------- Acciones ---------- */
+
+/* ---------- Gráficas ---------- */
+function miniChart(H){
+  const v = H.slice(-8); const w = 300, h = 90, n = Math.max(v.length, 5), bw = Math.min(34, (w - 10) / n - 8);
+  return `<svg class="minich" viewBox="0 0 ${w} ${h}" aria-hidden="true">${v.map((s, i) => { const x = 8 + i * ((w - 16) / n) + ((w - 16) / n - bw) / 2; const bh = Math.max(4, s.total / 50 * (h - 30)); return `<rect x="${x}" y="${h - 14 - bh}" width="${bw}" height="${bh}" rx="5" style="fill:var(--river);opacity:${0.45 + 0.55 * (i + 1) / v.length}"><animate attributeName="height" from="0" to="${bh}" dur=".6s" fill="freeze"/><animate attributeName="y" from="${h - 14}" to="${h - 14 - bh}" dur=".6s" fill="freeze"/></rect><text x="${x + bw / 2}" y="${h - 18 - bh}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--ink)">${s.total}</text><text x="${x + bw / 2}" y="${h - 2}" text-anchor="middle" style="font-size:10px;fill:var(--na)">S${H.length - v.length + i + 1}</text>`; }).join('')}</svg>`;
+}
+function colChart(H){
+  const v = H.slice(-8), off = H.length - v.length; const w = 340, h = 200, n = v.length; const cw = (w - 40) / n; const bw = Math.min(42, cw - 12);
+  let g = `<line x1="30" y1="${h - 30}" x2="${w - 6}" y2="${h - 30}" style="stroke:var(--line)"/>`;
+  [10, 20, 30, 40, 50].forEach(y => { const yy = h - 30 - y / 50 * (h - 50); g += `<line x1="30" y1="${yy}" x2="${w - 6}" y2="${yy}" style="stroke:var(--line);stroke-dasharray:3 4"/><text x="24" y="${yy + 4}" text-anchor="end" style="font-size:10px;fill:var(--na)">${y}</text>`; });
+  v.forEach((s, i) => { const x = 34 + i * cw + (cw - bw) / 2; const bh = s.total / 50 * (h - 50); const ex = s.retro && s.retro.done ? retroPts(s).pts : 0; const eh = ex / 50 * (h - 50);
+    g += `<rect x="${x}" y="${h - 30 - bh}" width="${bw}" height="${bh}" rx="6" style="fill:var(--river)"><animate attributeName="height" from="0" to="${bh}" dur=".7s" fill="freeze"/><animate attributeName="y" from="${h - 30}" to="${h - 30 - bh}" dur=".7s" fill="freeze"/></rect>`;
+    if (ex) g += `<rect x="${x}" y="${h - 30 - bh - eh}" width="${bw}" height="${eh}" rx="4" style="fill:var(--sun)"/>`;
+    g += `<text x="${x + bw / 2}" y="${h - 34 - bh - eh}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--ink)">${s.total}${ex ? '+' + ex : ''}</text><text x="${x + bw / 2}" y="${h - 14}" text-anchor="middle" style="font-size:11px;fill:var(--na)">S${off + i + 1}</text>`; });
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Puntaje por simulacro">${g}</svg>`;
+}
+function areaChart(H){
+  const v = H.slice(-5), off = H.length - v.length; const w = 340, rowH = 62, h = AREAS.length * rowH;
+  let g = ''; const bw = (w - 4) / v.length;
+  AREAS.forEach((a, ai) => { const y0 = 4 + ai * rowH;
+    g += `<text x="0" y="${y0 + 13}" style="font-size:13px;font-weight:700;fill:var(--ink)">${a.nombre}</text>`;
+    v.forEach((s, i) => { const sc = s.areas[a.id] ? s.areas[a.id].sc : 0; const x = i * bw; const ww = Math.max(4, (bw - 10) * sc / 10);
+      g += `<rect x="${x}" y="${y0 + 22}" width="${bw - 10}" height="14" rx="7" style="fill:var(--line)"/><rect x="${x}" y="${y0 + 22}" width="${ww}" height="14" rx="7" style="fill:var(--${a.id})"><animate attributeName="width" from="0" to="${ww}" dur=".6s" fill="freeze"/></rect><text x="${x}" y="${y0 + 52}" style="font-size:11px;fill:var(--na)">S${off + i + 1}: <tspan style="font-weight:700;fill:var(--ink)">${sc}</tspan>/10</text>`; }); });
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Aciertos por área">${g}</svg>`;
+}
+function donut(ok, bad, blank){
+  const t = Math.max(1, ok + bad + blank); const r = 46, c = 2 * Math.PI * r; let acc = 0;
+  const seg = (v, col) => { const L = v / t * c; const out = `<circle cx="60" cy="60" r="${r}" fill="none" stroke-width="18" style="stroke:var(--${col})" stroke-dasharray="${L} ${c - L}" stroke-dashoffset="${-acc}" transform="rotate(-90 60 60)"/>`; acc += L; return out; };
+  return `<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Aciertos totales">${seg(ok, 'ok')}${seg(bad, 'bad')}${seg(blank, 'na')}<text x="60" y="58" text-anchor="middle" style="font-size:22px;font-weight:800;fill:var(--ink)">${Math.round(ok / t * 100)}%</text><text x="60" y="76" text-anchor="middle" style="font-size:10px;fill:var(--na)">aciertos</text></svg>`;
+}
+function countAns(H){ let ok = 0, bad = 0, na = 0; H.forEach(s => AREAS.forEach(a => { const r = s.areas[a.id]; if (!r) return; r.it.forEach(([id, ans]) => { const q = QI[id]; if (!q) return; if (ans == null) na++; else if (ans === keyIdx(q)) ok++; else bad++; }); })); return {ok, bad, na}; }
+
+/* ---------- Conceptos para la retroalimentación ---------- */
+const CONC = [
+ {id:'areaRect', a:'mat', kw:/área|rectángul|cuadrad|superficie/i, t:'Área de rectángulos y cuadrados', ex:'El área mide la superficie. En un rectángulo es <b>base × altura</b>. Si duplicas un solo lado, el área se duplica; si duplicas los dos lados, se multiplica por 4.', q:'Un rectángulo mide 3 cm por 5 cm. ¿Cuál es su área?', o:['8 cm²', '15 cm²', '16 cm²', '30 cm²'], k:1},
+ {id:'areaTri', a:'mat', kw:/triángul/i, t:'Área del triángulo', ex:'El área del triángulo es <b>base × altura ÷ 2</b>: es la mitad del rectángulo que lo contiene.', q:'Un triángulo tiene base de 6 m y altura de 4 m. ¿Cuál es su área?', o:['24 m²', '12 m²', '10 m²', '48 m²'], k:1},
+ {id:'perim', a:'mat', kw:/perímetro|contorno|borde|cerca|bordear/i, t:'Perímetro', ex:'El perímetro es la <b>suma de todos los lados</b> de una figura. Sirve, por ejemplo, para saber cuánta cerca necesitas.', q:'Un terreno cuadrado tiene lados de 10 m. ¿Cuánta cerca necesitas para rodearlo?', o:['100 m', '40 m', '20 m', '10 m'], k:1},
+ {id:'porc', a:'mat', kw:/porcentaje|%|descuento|aumento|por ciento/i, t:'Porcentajes', ex:'Un porcentaje es una parte de 100: <b>25 % = 25/100 = 1/4</b>. Para hallar el 20 % de un número, lo multiplicas por 0,2.', q:'¿Cuánto es el 25 % de 80?', o:['20', '25', '40', '55'], k:0},
+ {id:'prom', a:'mat', kw:/promedio|media|mediana|moda|datos/i, t:'Promedio, mediana y moda', ex:'El <b>promedio</b> se halla sumando los datos y dividiendo entre cuántos son. La <b>mediana</b> es el dato del medio al ordenarlos y la <b>moda</b> es el que más se repite.', q:'¿Cuál es el promedio de 4, 6 y 8?', o:['6', '18', '5', '8'], k:0},
+ {id:'prob', a:'mat', kw:/probabilidad|azar|dado|moneda|urna|bolas|sacar al/i, t:'Probabilidad', ex:'<b>Probabilidad = casos favorables ÷ casos posibles</b>. Va de 0 (imposible) a 1 (seguro).', q:'Al lanzar un dado, ¿cuál es la probabilidad de sacar un 2?', o:['1/2', '1/6', '2/6', '1/3'], k:1},
+ {id:'prop', a:'mat', kw:/proporcion|razón|escala|regla de tres|velocidad|kilómetro|precio|costo/i, t:'Proporcionalidad y regla de tres', ex:'Dos cantidades son <b>directamente proporcionales</b> si al duplicar una, la otra también se duplica. Se resuelve con regla de tres.', q:'Si 2 kg de arroz cuestan 6.000 pesos, ¿cuánto cuestan 5 kg?', o:['12.000', '15.000', '30.000', '11.000'], k:1},
+ {id:'graf', a:'mat', kw:/gráfic|tabla|diagrama|barras|histograma/i, t:'Leer tablas y gráficas', ex:'Antes de responder mira el <b>título</b>, qué mide <b>cada eje</b> y las <b>unidades</b>. Compara valores, no adivines por el dibujo.', q:'En una gráfica de barras, ¿qué indica la altura de cada barra?', o:['El color del dato', 'La cantidad o el valor del dato', 'El nombre de la categoría', 'La fecha del dato'], k:1},
+ {id:'ecu', a:'mat', kw:/ecuación|despej|incógnita|valor de x|expresión/i, t:'Ecuaciones', ex:'En una ecuación, lo que haces a un lado lo haces al otro para dejar sola la incógnita.', q:'Si 3x + 2 = 11, ¿cuánto vale x?', o:['3', '4', '9', '13'], k:0},
+ {id:'vol', a:'mat', kw:/volumen|capacidad|litro|cubo|prisma|cilindro|caja|paralelep|rellenar|llenar/i, t:'Volumen', ex:'El volumen mide el espacio que ocupa un cuerpo. En una caja es <b>largo × ancho × alto</b>.', q:'Una caja mide 2 cm × 3 cm × 4 cm. ¿Cuál es su volumen?', o:['9 cm³', '24 cm³', '12 cm³', '20 cm³'], k:1},
+ {id:'frac', a:'mat', kw:/fracci|mitad|tercio|cuarto/i, t:'Fracciones', ex:'Una fracción indica partes de un todo: el <b>denominador</b> dice en cuántas partes iguales se divide y el <b>numerador</b> cuántas se toman.', q:'¿Qué fracción es equivalente a 1/2?', o:['2/3', '3/6', '1/4', '2/1'], k:1},
+ {id:'idea', a:'lc', kw:/tema principal|idea principal|sintetiza|resume|resumen|título|trata/i, t:'Idea principal', ex:'La idea principal es lo que <b>recorre todo el texto</b>, no un detalle de un párrafo. Pregúntate: ¿de qué habla el texto completo?', q:'Si en cada párrafo un texto habla de cómo cuidar el río, ¿cuál es su idea principal?', o:['Un pez que aparece en un párrafo', 'El cuidado del río', 'El nombre del autor', 'La fecha del texto'], k:1},
+ {id:'infer', a:'lc', kw:/se infiere|se puede concluir|se deduce|implica|sugiere|inferir/i, t:'Inferir', ex:'Inferir es sacar una conclusión que el texto <b>no dice directamente</b>, pero que sí se apoya en lo que dice.', q:'«Juan llegó empapado y cerró su paraguas roto». ¿Qué se puede inferir?', o:['Estaba lloviendo', 'Juan es médico', 'Era de noche', 'Juan perdió el bus'], k:0},
+ {id:'intenc', a:'lc', kw:/propósito|intención|pretende|finalidad|busca el autor/i, t:'Intención del autor', ex:'La intención es <b>para qué escribió</b> el autor: informar, convencer, narrar o enseñar a hacer algo.', q:'Un aviso que dice «Vacúnate, protege a tu familia» busca principalmente:', o:['Contar una historia', 'Convencer al lector', 'Describir un paisaje', 'Dar una receta'], k:1},
+ {id:'argu', a:'lc', kw:/argument|tesis|postura|opinión|afirmación|hecho/i, t:'Tesis, argumentos, hechos y opiniones', ex:'La <b>tesis</b> es la idea que el autor defiende y los <b>argumentos</b> son sus razones. Un <b>hecho</b> se puede comprobar; una <b>opinión</b> es lo que alguien piensa.', q:'¿Cuál de estas frases es una opinión?', o:['El río Guaviare pasa por Barrancominas', 'El mango es la mejor fruta del mundo', 'El agua hierve a 100 °C al nivel del mar', 'Colombia tiene 32 departamentos'], k:1},
+ {id:'conec', a:'lc', kw:/conector|sin embargo|por lo tanto|aunque|además|relación entre/i, t:'Conectores', ex:'Los conectores muestran cómo se relacionan las ideas: «sin embargo» contrasta, «por lo tanto» concluye y «además» suma.', q:'¿Qué conector expresa una conclusión?', o:['Sin embargo', 'Además', 'Por lo tanto', 'Aunque'], k:2},
+ {id:'const', a:'soc', kw:/constituci|reforma|referendo|asamblea constituyente/i, t:'La Constitución de 1991', ex:'La Constitución es la norma más importante de Colombia. Solo se reforma por tres caminos: el <b>Congreso</b>, una <b>Asamblea Constituyente</b> o un <b>referendo</b>.', q:'¿Cuál de estos mecanismos puede reformar la Constitución?', o:['Cabildo abierto', 'Referendo', 'Revocatoria del mandato', 'Tutela'], k:1},
+ {id:'tutela', a:'soc', kw:/tutela|derecho fundamental|derechos humanos|vulnera/i, t:'La acción de tutela', ex:'La tutela protege los <b>derechos fundamentales</b> (vida, salud, educación…) de forma rápida ante un juez.', q:'Si a un estudiante le niegan el cupo escolar sin razón, ¿qué mecanismo protege su derecho?', o:['Tutela', 'Plebiscito', 'Referendo', 'Cabildo abierto'], k:0},
+ {id:'partic', a:'soc', kw:/voto|participación|plebiscito|consulta|cabildo|revocatoria|elecci/i, t:'Mecanismos de participación', ex:'Los mecanismos de participación son el voto, el plebiscito, el referendo, la consulta popular, el cabildo abierto, la iniciativa legislativa y la revocatoria del mandato.', q:'Reunión pública del concejo en la que la comunidad discute asuntos locales:', o:['Cabildo abierto', 'Tutela', 'Referendo', 'Habeas corpus'], k:0},
+ {id:'ramas', a:'soc', kw:/rama|poder|ejecutiv|legislativ|judicial|presidente|alcald|concejo|congreso/i, t:'Ramas del poder público', ex:'La <b>legislativa</b> hace las leyes (Congreso), la <b>ejecutiva</b> las ejecuta (presidente, gobernadores, alcaldes) y la <b>judicial</b> imparte justicia (jueces y cortes).', q:'¿Qué rama del poder hace las leyes?', o:['Ejecutiva', 'Judicial', 'Legislativa', 'Electoral'], k:2},
+ {id:'persp', a:'soc', kw:/perspectiva|punto de vista|posición|opina|argumenta|conflicto|comunidad|intereses/i, t:'Perspectivas y puntos de vista', ex:'Cuando hablan varias personas, identifica <b>qué piensa cada una y por qué</b>. Responde según lo que dijo cada actor, no según tu opinión.', q:'Un ganadero quiere talar y una líder indígena quiere conservar el bosque. ¿Qué interés defiende la líder?', o:['Producir más carne', 'Proteger el territorio y el bosque', 'Construir una carretera', 'Vender madera'], k:1},
+ {id:'hist', a:'soc', kw:/siglo|independencia|colonia|guerra|histori|época/i, t:'Ubicar hechos en el tiempo', ex:'Ubica cada hecho en su época y relaciona <b>causas y consecuencias</b>: Colonia (siglos XVI a XIX), Independencia (1810 a 1819) y República.', q:'¿En qué año fue el Grito de Independencia en Bogotá?', o:['1492', '1810', '1886', '1991'], k:1},
+ {id:'dens', a:'cie', kw:/densidad|flota|hunde|masa/i, t:'Densidad', ex:'<b>Densidad = masa ÷ volumen (d = m/v)</b>. Si la masa es la misma y el volumen crece, la densidad baja. Lo menos denso flota.', q:'¿Cuál es la fórmula de la densidad?', o:['d = m × v', 'd = m / v', 'd = v / m', 'd = m + v'], k:1},
+ {id:'foto', a:'cie', kw:/fotosíntesis|planta|clorofila|hoja|luz solar|glucosa/i, t:'Fotosíntesis', ex:'Las plantas usan <b>luz, agua y dióxido de carbono</b> para fabricar glucosa y liberar <b>oxígeno</b>.', q:'¿Qué gas liberan las plantas en la fotosíntesis?', o:['Oxígeno', 'Nitrógeno', 'Dióxido de carbono', 'Metano'], k:0},
+ {id:'estad', a:'cie', kw:/estado|sólido|líquido|gas|evapora|condensa|fusión|sublima|temperatura|calor/i, t:'Cambios de estado', ex:'Fusión: sólido a líquido. Evaporación: líquido a gas. Condensación: gas a líquido. <b>Sublimación</b>: sólido a gas directamente.', q:'El hielo seco pasa de sólido a gas sin volverse líquido. Ese cambio se llama:', o:['Fusión', 'Condensación', 'Sublimación', 'Solidificación'], k:2},
+ {id:'celu', a:'cie', kw:/célula|ADN|gen|hereda|cromosoma|mitosis|núcleo/i, t:'Célula y herencia', ex:'La célula es la unidad de la vida. En su <b>núcleo</b> está el ADN, con los genes que se heredan de padres a hijos.', q:'¿Dónde está el ADN en una célula animal?', o:['En la membrana', 'En el núcleo', 'En la pared celular', 'En los cloroplastos'], k:1},
+ {id:'ecos', a:'cie', kw:/ecosistema|cadena|trófic|depredador|presa|consumidor|productor|especie|población/i, t:'Cadenas alimenticias', ex:'En una cadena alimenticia la energía pasa de los <b>productores</b> (plantas) a los <b>consumidores</b>. Si desaparece un eslabón, cambian los demás.', q:'En la cadena pasto → chigüiro → jaguar, ¿quién es el productor?', o:['El jaguar', 'El chigüiro', 'El pasto', 'El sol'], k:2},
+ {id:'fuerza', a:'cie', kw:/fuerza|velocidad|aceleración|movimiento|energía|newton/i, t:'Fuerza y movimiento', ex:'Una fuerza cambia el movimiento. Segunda ley de Newton: <b>F = m × a</b>. Con la misma fuerza, un objeto más liviano acelera más.', q:'Empujas con la misma fuerza una carretilla vacía y una llena. ¿Cuál acelera más?', o:['La llena', 'La vacía', 'Las dos igual', 'Ninguna'], k:1},
+ {id:'exper', a:'cie', kw:/experimento|variable|hipótesis|control|medir|procedimiento|resultado/i, t:'El experimento', ex:'En un experimento cambias <b>una</b> variable, mides otra y dejas igual todas las demás.', q:'Para saber si la luz afecta el crecimiento de una planta, ¿qué debes cambiar?', o:['Solo la cantidad de luz', 'La planta y el agua', 'Todo a la vez', 'Nada'], k:0},
+ {id:'mater', a:'cie', kw:/reacción|ácido|base|pH|mezcla|compuesto|elemento|átomo|molécula/i, t:'Elementos, compuestos y mezclas', ex:'Un <b>elemento</b> tiene un solo tipo de átomo; un <b>compuesto</b> une varios elementos en proporción fija; en una <b>mezcla</b> las sustancias conservan sus propiedades.', q:'El agua (H₂O) es:', o:['Un elemento', 'Un compuesto', 'Una mezcla', 'Un átomo'], k:1},
+ {id:'avisos', a:'ing', kw:/sign|notice|where can|you can see|aviso/i, t:'Avisos en inglés', ex:'En los avisos busca palabras clave: «No smoking» = no fumar, «Exit» = salida, «Open» = abierto.', q:'¿Qué significa «EXIT»?', o:['Entrada', 'Salida', 'Cerrado', 'Peligro'], k:1},
+ {id:'pres', a:'ing', kw:/every day|always|usually|does|presente/i, t:'Presente simple', ex:'Para rutinas: I/you/we/they <b>play</b>; he/she/it <b>plays</b> (se agrega -s).', q:'Completa: She ___ to school every day.', o:['go', 'goes', 'going', 'gone'], k:1},
+ {id:'past', a:'ing', kw:/yesterday|last|ago|did|was|were|pasado/i, t:'Pasado simple', ex:'Los verbos regulares terminan en <b>-ed</b> (played); los irregulares cambian (go → <b>went</b>).', q:'Yesterday I ___ to the river.', o:['go', 'goes', 'went', 'going'], k:2},
+ {id:'conv', a:'ing', kw:/conversation|say|answer|reply|responde|diálogo/i, t:'Conversaciones cortas', ex:'Elige la respuesta que tenga sentido con lo que dijo la otra persona.', q:'«Thank you very much!» La mejor respuesta es:', o:["You're welcome", 'Good night', 'I am fine', 'See you yesterday'], k:0},
+ {id:'compar', a:'ing', kw:/than|bigger|better|more|comparativ/i, t:'Comparativos', ex:'Adjetivo corto + <b>-er than</b> (taller than); adjetivo largo: <b>more</b> + adjetivo + than.', q:'The Guaviare River is ___ than the creek.', o:['big', 'bigger', 'biggest', 'more big'], k:1},
+ {id:'mComu', a:'mat', kw:/comunicaci|interpretaci|representaci/i, t:'Interpretar la información', ex:'Antes de calcular, mira qué datos te dan (tabla, gráfica o dibujo) y qué te preguntan exactamente. Luego traduce la situación a números.', q:'Si 3 cuadernos cuestan 6.000 pesos, ¿cuánto cuesta 1 cuaderno?', o:['1.000 pesos', '2.000 pesos', '3.000 pesos', '18.000 pesos'], k:1},
+ {id:'mRazo', a:'mat', kw:/razonamiento|argumentaci/i, t:'Justificar con razones', ex:'Para saber si una afirmación es verdadera, pruébala con ejemplos. Basta <b>un solo contraejemplo</b> para demostrar que es falsa.', q:'«Todo número par es mayor que 3». ¿Qué número demuestra que es falso?', o:['2', '4', '6', '8'], k:0},
+ {id:'mReso', a:'mat', kw:/resoluci|formulaci|ejecuci/i, t:'Resolver paso a paso', ex:'Lee el problema, anota los datos, elige la operación, calcula y <b>revisa si el resultado tiene sentido</b>.', q:'Un bote sale con 30 pasajeros, bajan 12 y suben 7. ¿Cuántos van ahora?', o:['25', '49', '11', '35'], k:0},
+ {id:'sSist', a:'soc', kw:/sistémic|sistemic/i, t:'Pensamiento sistémico', ex:'Un problema social tiene varias causas y consecuencias conectadas: económicas, ambientales, políticas y culturales. Pregúntate qué más cambia cuando algo cambia.', q:'Si se tala el bosque a la orilla del río, ¿qué consecuencia es más probable?', o:['Hay más peces', 'Hay erosión y el agua se enturbia', 'Llueve más en la ciudad', 'No cambia nada'], k:1},
+ {id:'sMult', a:'soc', kw:/multiperspectiv/i, t:'Ver varios puntos de vista', ex:'En un conflicto cada actor tiene sus <b>intereses y razones</b>. Responde según lo que piensa cada uno, no según tu opinión.', q:'Una comunidad quiere conservar el caño y un comerciante quiere sacar arena de él. ¿Qué defiende la comunidad?', o:['Ganar dinero con la arena', 'Cuidar el agua y el territorio', 'Construir un puerto', 'Vender pescado'], k:1},
+ {id:'sConoc', a:'soc', kw:/conocimientos/i, t:'Conceptos de sociales', ex:'Estas preguntas piden un saber concreto: la Constitución, el Estado, la historia o la geografía. Descarta las opciones que confunden términos parecidos.', q:'¿Quién hace las leyes en Colombia?', o:['El Congreso', 'La Fiscalía', 'La Registraduría', 'El Ejército'], k:0},
+ {id:'cUso', a:'cie', kw:/uso comprensivo/i, t:'Usar los conceptos científicos', ex:'Relaciona lo que ves con el concepto correcto. Por ejemplo, estructuras <b>homólogas</b> tienen el mismo origen y <b>análogas</b> solo cumplen la misma función.', q:'El ala del murciélago y el brazo humano tienen el mismo origen. Son estructuras:', o:['Análogas', 'Homólogas', 'Vestigiales', 'Artificiales'], k:1},
+ {id:'cExpl', a:'cie', kw:/explicaci/i, t:'Explicar fenómenos', ex:'Para explicar un fenómeno busca la <b>causa</b>: qué cambió primero y qué pasó después por ese cambio.', q:'¿Por qué se seca un charco en un día de sol?', o:['El agua se evapora con el calor', 'El agua se congela', 'El agua se vuelve sólida', 'La tierra fabrica más agua'], k:0},
+ {id:'cIndag', a:'cie', kw:/indagaci/i, t:'Indagar como científico', ex:'Una buena pregunta de investigación se puede responder <b>midiendo</b>. Fíjate en qué se cambió, qué se midió y qué se dejó igual.', q:'Para saber si el abono hace crecer más el maíz, ¿qué debes comparar?', o:['Plantas con abono y sin abono, con todo lo demás igual', 'Maíz y yuca', 'Plantas en meses distintos', 'Una sola planta'], k:0}
+];
+const CONCI = {}; CONC.forEach(c => CONCI[c.id] = c);
+function conceptOf(q, used){
+  const txt = [plain(q.s || ''), plain(q.s2 || ''), plain(q.e || ''), String(q.h || '')].join(' ');
+  const cands = CONC.filter(c => c.a === q.a);
+  let best = null, bs = 0;
+  cands.forEach(c => { const m = txt.match(new RegExp(c.kw.source, 'gi')); const sc = m ? m.length : 0; if (sc > bs && !(used && used.indexOf(c.id) >= 0)) { bs = sc; best = c; } });
+  const DEF = {mat:['mReso', 'mComu', 'mRazo'], lc:['idea', 'infer', 'intenc'], soc:['sSist', 'sMult', 'sConoc'], cie:['cExpl', 'cUso', 'cIndag'], ing:['conv', 'pres', 'past']};
+  if (!best) best = DEF[q.a].map(i => CONCI[i] || CONC.find(c => c.id === i)).find(c => !(used && used.indexOf(c.id) >= 0)) || cands.find(c => !(used && used.indexOf(c.id) >= 0)) || cands[0];
+  return best.id;
+}
+function retroPick(sim){
+  if (!sim || !sim.end) return [];
+  const out = [];
+  AREAS.forEach(a => { const r = sim.areas[a.id]; if (!r) return; let n = 0;
+    r.it.forEach(([id, ans]) => { const q = QI[id]; if (!q || q.cu || n >= 2) return; if (ans !== keyIdx(q)) { out.push(id); n++; } }); });
+  return out.slice(0, 10);
+}
+function retroPts(sim){
+  const R = sim.retro; if (!R) return {pts:0, max:0};
+  let pts = 0; R.it.forEach(x => { const c = CONCI[x.c]; if (c && x.t === c.k) pts++; if (QI[x.id] && x.r === keyIdx(QI[x.id])) pts++; });
+  return {pts, max:R.it.length * 2};
+}
+VIEWS.retro = function(){
+  const p = prof(); const sim = findSim(p, V.sim); if (!sim || !sim.retro) return VIEWS.panel();
+  const R = sim.retro; const n = R.it.length; const sc = retroPts(sim);
+  let h = topbar() + backBtn('panel', 'Volver al panel');
+  if (R.i >= n) {
+    const pct = sc.max ? sc.pts / sc.max : 0; const stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct > 0 ? 1 : 0;
+    h += `<section class="hero"><p class="eyebrow">Retroalimentación · Simulacro n.º ${sim.n}</p><h1>¡Terminaste tu retroalimentación!</h1></section>
+    <div class="card retrofin"><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><span class="big">${sc.pts}<small>/${sc.max}</small></span><p><b>Puntos extra ganados.</b> Esta es tu calificación de la retroalimentación del simulacro ${sim.n}.</p><p class="mini">Ganaste 1 punto por cada trivia acertada y 1 punto por cada pregunta corregida.</p></div>
+    <div class="stack mt2"><button class="btn block" data-act="progress">Ver mi progreso</button><button class="btn sec block" data-act="panel">Volver al panel</button></div>`;
+    return h;
+  }
+  const x = R.it[R.i]; const q = QI[x.id]; const c = CONCI[x.c]; const A = AREA[q.a];
+  h += `<section class="hero"><p class="eyebrow">Retroalimentación · Simulacro n.º ${sim.n}</p><h1>${A.nombre}</h1><div class="rprog"><span style="width:${(R.i) / n * 100}%"></span></div><p class="mini">Pregunta ${R.i + 1} de ${n} · ⭐ ${sc.pts} ${sc.pts === 1 ? 'punto extra' : 'puntos extra'}</p></section>`;
+  h += `<div class="card rcon ${x.t == null ? 'pop' : ''}"><p class="eyebrow">1 · Repasa el concepto</p><h2>${c.t}</h2><p>${c.ex}</p></div>`;
+  h += `<div class="card mt ${x.t == null ? 'pop' : ''}" style="animation-delay:.15s"><p class="eyebrow">2 · Mini trivia (+1 punto)</p><p class="tq"><b>${esc(c.q)}</b></p><div class="ops" role="group">${c.o.map((o, i) => { let cls = ''; if (x.t != null) { if (i === c.k) cls = 'key'; else if (i === x.t) cls = 'mine'; } return `<button class="op ${cls}" data-act="rtT" data-i="${i}" ${x.t != null ? 'disabled' : ''}><span class="bub">${LET[i]}</span><span class="ot">${esc(o)}</span></button>`; }).join('')}</div>${x.t != null ? `<p class="fb ${x.t === c.k ? 'ok' : 'bad'}">${x.t === c.k ? '¡Correcto! +1 punto' : 'Casi. La respuesta correcta es la ' + LET[c.k] + '.'}</p>` : ''}</div>`;
+  if (x.t != null) {
+    const k = keyIdx(q);
+    h += `<div class="card mt ${x.r == null ? 'pop' : ''}" style="animation-delay:.1s"><p class="eyebrow">3 · Corrige tu respuesta (+1 punto)</p><p class="mini">Esta es la pregunta que fallaste. Con lo que repasaste, vuelve a responderla.</p>`;
+    if (q.b && BI[q.b]) h += `<details class="ctxd"><summary>Ver el texto o la situación</summary><div class="ctx-b">${'<p class="tit">' + esc(BI[q.b].t) + '</p>' + fx(BI[q.b].c) + figs(BI[q.b].im)}</div></details>`;
+    h += stemHTML(q);
+    if (q.oi || q.ep) {
+      h += (q.oi ? figs([q.oi]) : '') + `<div class="ops letters" role="group">${LET.slice(0, nOpts(q)).split('').map((L, i) => { let cls = ''; if (x.r != null) { if (i === k) cls = 'key'; else if (i === x.r) cls = 'mine'; } return `<button class="op ${cls}" data-act="rtR" data-i="${i}" ${x.r != null ? 'disabled' : ''}><span class="bub">${L}</span></button>`; }).join('')}</div>`;
+    } else {
+      h += `<div class="ops" role="group">${orderOf(q, null).map((oi, d) => { let cls = ''; if (x.r != null) { if (oi === k) cls = 'key'; else if (oi === x.r) cls = 'mine'; } return `<button class="op ${cls}" data-act="rtR" data-i="${oi}" ${x.r != null ? 'disabled' : ''}><span class="bub">${LET[d]}</span><span class="ot">${fx(q.o[oi])}</span></button>`; }).join('')}</div>`;
+    }
+    if (x.r != null) h += `<p class="fb ${x.r === k ? 'ok' : 'bad'}">${x.r === k ? '¡Muy bien, la corregiste! +1 punto' : 'Todavía no. Lee la explicación.'}</p><div class="why"><h4>Por qué</h4><p>${q.e}</p></div>`;
+    h += '</div>';
+  }
+  if (x.t != null && x.r != null) h += `<div class="stack mt2"><button class="btn block" data-act="rtNext">${R.i + 1 < n ? 'Siguiente pregunta' : 'Ver mis puntos extra'}</button></div>`;
+  return h;
+};
+
 const ACT = {
+  rtOpen(t){ const p = prof(); const sim = findSim(p, t.dataset.sim); if (!sim) return; if (!sim.retro) { const ids = retroPick(sim); const used = []; sim.retro = {it:ids.map(id => { const c = conceptOf(QI[id], used); used.push(c); return {id, c, t:null, r:null}; }), i:0, done:false}; save(); } go('retro', {sim:sim.id}); },
+  rtT(t){ const p = prof(); const sim = findSim(p, V.sim); const x = sim.retro.it[sim.retro.i]; if (x.t != null) return; x.t = Number(t.dataset.i); save(); render(true); },
+  rtR(t){ const p = prof(); const sim = findSim(p, V.sim); const x = sim.retro.it[sim.retro.i]; if (x.r != null) return; x.r = Number(t.dataset.i); save(); render(true); },
+  rtNext(){ const p = prof(); const sim = findSim(p, V.sim); const R = sim.retro; R.i++; if (R.i >= R.it.length) R.done = true; save(); go('retro', {sim:sim.id}); },
   home(){ S.active = null; save(); go('home'); },
   brand(){ go(S.active ? 'panel' : 'home'); },
   new(){ go('newProfile'); },
