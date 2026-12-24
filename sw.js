@@ -1,6 +1,6 @@
 // Guarda el simulador en el celular para que funcione sin internet.
-const CACHE = 'simulacro-saber-20261224-2130';
-const VCACHE = 'simulacro-saber-videos-v3'; // videos animados con la voz del profe Jhon
+const CACHE = 'simulacro-saber-20261224-2110';
+const VCACHE = 'simulacro-saber-videos-v4'; // videos animados con la voz del profe Jhon
 const BCACHE = 'simulacro-saber-bank-v1'; // imágenes de las preguntas de Evaluar para Avanzar
 const FILES = ['./', './index.html', './bank.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './pdf.min.js', './pdf.worker.min.js', './qrcode.js', './jsQR.js'];
 self.addEventListener('install', e => {
