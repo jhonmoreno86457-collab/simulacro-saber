@@ -292,6 +292,29 @@ blockquote{margin:.7em 0;padding:.4em 0 .4em 14px;border-left:3px solid var(--li
 #zoom .zb{display:flex;gap:8px;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
 #zoom .zb button{min-width:48px;min-height:44px;border-radius:10px;border:0;background:#fff;color:#13231E;font-weight:800;font-size:1.05em;cursor:pointer}
 #zoom .zw{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+#pdfv{position:fixed;inset:0;z-index:60;background:rgba(8,14,12,.96);display:flex;flex-direction:column}
+#pdfv .zb{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
+#pdfv .zb button{min-width:48px;min-height:44px;border-radius:10px;border:0;background:#fff;color:#13231E;font-weight:800;font-size:1.05em;cursor:pointer}
+#pdfv .pt{flex:1;color:#fff;font-weight:700}
+#pdfv .zw{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+#pdfv canvas{display:block;background:#fff;border-radius:6px;margin:0 auto 14px;max-width:none}
+#pdfv .pnum{color:#cfe;font-size:.85em;margin:4px auto 6px;text-align:center}
+#pdfv .pmsg{color:#fff;max-width:520px;margin:30px auto;line-height:1.5;text-align:center}
+.pdfbtn{margin-top:10px}
+.tbtn.help{margin-right:6px}
+.qrbox{text-align:center}.qrbox #qrimg{background:#fff;border-radius:12px;padding:10px;max-width:320px;margin:0 auto}.qrbox svg{width:100%;height:auto;display:block}
+.scanbox{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:3/4;max-height:60vh;margin:0 auto}.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.docrow .total{font-size:1.3em}.qrban{flex-wrap:wrap}
+.vidrow{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:12px;background:var(--river-soft)}
+.vidrow div{flex:1;display:flex;flex-direction:column;line-height:1.3}.vidrow span{font-size:.88em;color:var(--ink2)}
+.vidrow .btn{flex:none;min-height:44px;padding:0 16px;margin:0}
+.vidic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--river);color:var(--river-ink);display:grid;place-items:center;font-size:.9em}
+.vidbox{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:9/16;max-height:70vh;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.vidbox video{width:100%;height:100%;display:block}
+.vidmsg{color:#fff;padding:20px;text-align:center}
+.pdfpages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 10px;cursor:zoom-in}
+.pdfpages .pnum{font-size:.8em;color:var(--ink2);margin:6px 0 4px}
+.pdfpages .pmsg{font-size:.92em;color:var(--ink2)}
 #zoom img{display:block;background:#fff;border-radius:8px;padding:6px;margin:0 auto;max-width:none}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:12px;font-size:.92em;font-weight:600;max-width:min(92vw,440px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion: no-preference){
@@ -327,8 +350,11 @@ blockquote{margin:.7em 0;padding:.4em 0 .4em 14px;border-left:3px solid var(--li
 <body>
 <div id="app"></div>
 <div id="zoom" hidden role="dialog" aria-label="Figura ampliada"><div class="zb"><button data-z="out" aria-label="Alejar">−</button><button data-z="in" aria-label="Acercar">+</button><button data-z="close">Cerrar</button></div><div class="zw"><img alt="Figura ampliada"></div></div>
+<div id="pdfv" hidden role="dialog" aria-label="Cuadernillo de Lectura Crítica"><div class="zb"><span class="pt"></span><button data-p="out" aria-label="Alejar">−</button><button data-p="in" aria-label="Acercar">+</button><button data-p="close">Cerrar</button></div><div class="zw"></div></div>
+<input type="file" id="pdfin" accept="application/pdf,.pdf" hidden>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 <script>const BANK={q:[],blocks:[]};</script>
+<script src="bank.js"></script>
 <script>
 // Matemáticas — Icfes (2026). Cuadernillo de preguntas Saber 11.°, prueba de Matemáticas.
 // Enunciados y claves del Icfes. Explicaciones y clasificación por competencia: elaboradas para este simulador.
@@ -1373,11 +1399,19 @@ const CONFIG = {
   nombre: 'Simulacro Saber 11',
   sub: 'Práctica gratuita para los núcleos educativos del Vicariato Apostólico de Inírida',
   segPorPregunta: 180,
-  // false: Lectura Crítica con textos propios dentro del simulador (no requiere cuadernillo).
-  // true: Lectura Crítica del cuadernillo oficial del Icfes; el estudiante lee los textos en su cuadernillo.
-  cuadernillo: false,
+  // Forma de Lectura Crítica que sale marcada la primera vez (el estudiante la puede cambiar antes de empezar).
+  // true: preguntas originales del cuadernillo oficial del Icfes; el estudiante lee los textos originales en su cuadernillo.
+  // false: textos de práctica elaborados para este simulador (no requiere cuadernillo).
+  cuadernillo: true,
+  // Video de consejos que el estudiante ve antes de empezar cada simulacro (n.º 1 a 5).
+  // Código que conocen los docentes para entrar al modo docente (escanear códigos QR y enviar resultados a Drive).
+  codigoDocente: '1207',
+  carpetaDrive: 'Simulacro Saber · Resultados',
+  videos: {0:'videos/ayuda.mp4', 1:'videos/simulacro-1.mp4', 2:'videos/simulacro-2.mp4', 3:'videos/simulacro-3.mp4', 4:'videos/simulacro-4.mp4', 5:'videos/simulacro-5.mp4'},
+  videoTit: {0:'Cómo usar el simulador', 1:'Consejos y un ejemplo de Matemáticas', 2:'Consejos y un ejemplo de Lectura Crítica', 3:'Consejos y un ejemplo de Ciencias Naturales', 4:'Consejos y un ejemplo de Sociales y Ciudadanas', 5:'Consejos, Inglés y manejo del tiempo'},
+  pdfLC: 'https://www.icfes.gov.co/wp-content/uploads/2026/03/16-feb-cuadernillo-de-preguntas-lectura-critica-saber-11-2026.pdf',
   porArea: 10,
-  version: 'Versión 1.0 · octubre de 2026',
+  version: 'Versión 2.0 · diciembre de 2026',
   autor: 'Jhon Carlos Moreno Soto',
   autorRol: 'Docente de Matemáticas · Institución Educativa Carpintero, Barrancominas (Guainía)'
 };
@@ -1400,12 +1434,19 @@ const CUAD = {
   lc:{nombre:'Lectura Crítica', año:'2026', clave:'40 a 43'},
   soc:{nombre:'Sociales y Ciudadanas', año:'2021', clave:'28'}
 };
-const nOpts = q => q.o ? q.o.length : 4;
+const nOpts = q => q.o ? q.o.length : (q.no || 4);
 const MAXBLOQUES = {lc:3, ing:3};
 const MAXTOMA = 4;
 const LET = 'ABCDEFG';
+if (window.EPIMG) Object.assign(IMG, window.EPIMG);
 const QI = {}; BANK.q.forEach(q => QI[q.id] = q);
-const POOL = BANK.q.filter(q => CONFIG.cuadernillo ? !(q.a === 'lc' && !q.cu) : !q.cu);
+// Preparador por grado: 9.° solo Evaluar para Avanzar 9.°; 10.° Evaluar para Avanzar 10.° y 11.° más Saber 11.°; 11.° Saber 11.°.
+const gradeOf = () => { const p = (typeof S !== 'undefined' && S && S.active) ? S.profiles[S.active] : null; const g = p && Number(p.grade); return [9, 10, 11].indexOf(g) >= 0 ? g : 11; };
+const inGrade = (q, g) => { if (q.ep) return g === 9 ? q.ep === 9 : (g === 10 ? (q.ep === 10 || q.ep === 11) : false); if (g === 9) return q.a === 'lc' && !q.cu; return true; };
+const EPAREA = {mat:'Matemáticas', lc:'Lectura Crítica', cie:'Ciencias Naturales', soc:'Sociales y Ciudadanas', ing:'Inglés'};
+const lcCuad = () => gradeOf() === 9 ? false : ((S && S.prefs && S.prefs.lc) ? S.prefs.lc === 'cuad' : CONFIG.cuadernillo);
+const poolLC = cu => BANK.q.filter(q => q.a === 'lc' && (cu ? !!q.cu : !q.cu));
+const POOLF = () => { const cu = lcCuad(), g = gradeOf(); return BANK.q.filter(q => inGrade(q, g) && (q.ep ? true : (q.a === 'lc' ? (cu ? !!q.cu : !q.cu) : !q.cu))); };
 const BI = {}; BANK.blocks.forEach(b => BI[b.id] = b);
 const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
@@ -1501,7 +1542,8 @@ function toast(msg){
 
 const MARK = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="var(--river)" stroke-width="2.5"/><circle cx="15" cy="15" r="7.5" fill="var(--sun)"/></svg>';
 function topbar(right){
-  return `<header class="top"><button class="brand" data-act="brand" aria-label="Ir al inicio">${MARK}<span>${esc(CONFIG.nombre)}</span></button><span class="sp"></span>${right || ''}</header>`;
+  const help = (V && (V.name === 'test' || (V.name === 'video' && V.n === 0))) ? '' : '<button class="tbtn help" data-act="ayuda" aria-label="Ver el video de ayuda">Ayuda</button>';
+  return `<header class="top"><button class="brand" data-act="brand" aria-label="Ir al inicio">${MARK}<span>${esc(CONFIG.nombre)}</span></button><span class="sp"></span>${help}${right || ''}</header>`;
 }
 const backBtn = (to, txt) => `<button class="back" data-act="${to}">‹ ${txt || 'Volver'}</button>`;
 
@@ -1516,6 +1558,8 @@ function go(name, params, keepScroll){
 window.addEventListener('popstate', () => {
   const z = document.getElementById('zoom');
   if (z && !z.hidden) { z.hidden = true; return; }
+  const pz = document.getElementById('pdfv');
+  if (pz && !pz.hidden) { closePdf(); return; }
   if (V.name === 'test') { save(); go('panel'); toast('Tu avance quedó guardado. El reloj se detuvo.'); }
   else if (V.name !== 'home' && V.name !== 'panel') go(S.active ? 'panel' : 'home');
 });
@@ -1529,13 +1573,17 @@ function render(keepScroll){
   if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
   if (V.name === 'test') afterTest();
   if (V.name === 'backup') afterBackup();
+  if (V.name === 'video') afterVideo();
+  if (V.name === 'qr') afterQr();
+  if (V.name === 'docScan') afterScan(); else stopScan();
+  if (V.name === 'panel') prefetchBank();
 }
 
 /* ---------- Armado de una prueba ---------- */
 function buildTest(area, p){
   const seen = p.seen || {};
   const sc = id => seen[id] || 0;
-  const qs = POOL.filter(q => q.a === area);
+  const qs = POOLF().filter(q => q.a === area);
   const units = []; const byB = {};
   qs.forEach(q => {
     if (q.b) { if (!byB[q.b]) { byB[q.b] = {b:q.b, qs:[]}; units.push(byB[q.b]); } byB[q.b].qs.push(q.id); }
@@ -1656,7 +1704,7 @@ function stemHTML(q){
 function ctxHTML(b, label){
   return `<div class="ctx-h">${label}</div><div class="ctx-b"><p class="tit">${esc(b.t)}</p>${fx(b.c)}${figs(b.im)}</div>`;
 }
-function orderOf(q, perm){ if (!q.o && !q.oi) return []; const n = q.o ? q.o.length : 4; return perm ? perm.split('').map(Number) : Array.from({length:n}, (_, i) => i); }
+function orderOf(q, perm){ if (q.ep || (!q.o && !q.oi)) return []; const n = q.o ? q.o.length : 4; return perm ? perm.split('').map(Number) : Array.from({length:n}, (_, i) => i); }
 
 /* ---------- Instalación y créditos ---------- */
 let installEvt = null;
@@ -1689,7 +1737,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 window.addEventListener('appinstalled', () => { installEvt = null; instHide = true; refreshBanner(); toast('¡Listo! El simulador quedó instalado. Ábrelo desde su ícono.'); });
 function installRow(){ return canInstall() ? '<button data-act="install">Instalar como aplicación<span>›</span></button>' : ''; }
 function footer(){
-  return `<footer class="foot-cred"><p>Creado por <b>${esc(CONFIG.autor)}</b> con la ayuda de Claude.<br>Preguntas de los cuadernillos Saber 11.° del Icfes.</p><button class="link" data-act="about">Ver créditos</button></footer>`;
+  return `<footer class="foot-cred"><p>Creado por <b>${esc(CONFIG.autor)}</b> con la ayuda de Claude.<br>Preguntas de los cuadernillos Saber 11.° y Evaluar para Avanzar del Icfes.</p><button class="link" data-act="about">Ver créditos</button> · <button class="link" data-act="docente">Modo docente</button></footer>`;
 }
 
 /* ---------- Vistas ---------- */
@@ -1752,7 +1800,8 @@ VIEWS.panel = function(){
   html += `<div class="card mt"><div class="simhead"><div><p class="eyebrow">Simulacro n.º ${nSim}${sim ? ' · empezó ' + cuando(sim.start) : ''}</p>
     <h2>${sim ? areasDone(sim) + ' de 5 áreas hechas' : 'Haz las 5 áreas'}</h2></div><span class="sp"></span>
     ${sim && areasDone(sim) ? `<span class="total">${simTotal(sim)}<small> /${areasDone(sim) * 10}</small></span>` : ''}</div>
-    <p class="mini">Cada área tiene ${CONFIG.porArea} preguntas y ${CONFIG.segPorPregunta / 60} minutos por pregunta. Puedes hacerlas en el orden y el día que quieras. Al completar las 5 tienes tu puntaje de 0 a 50.</p></div>`;
+    <p class="mini">Cada área tiene ${CONFIG.porArea} preguntas y ${CONFIG.segPorPregunta / 60} minutos por pregunta. Puedes hacerlas en el orden y el día que quieras. Al completar las 5 tienes tu puntaje de 0 a 50.</p>
+    ${CONFIG.videos[nSim] ? `<div class="vidrow"><span class="vidic" aria-hidden="true">▶</span><div><b>Video de consejos</b><span>${esc(CONFIG.videoTit[nSim])}${(p.vistos || {})[nSim] ? ' · ya lo viste' : ' · míralo antes de empezar'}</span></div><button class="btn sec" data-act="verVideo" data-n="${nSim}">Ver</button></div>` : ''}</div>`;
   html += '<div class="areas mt">' + AREAS.map(a => {
     const r = sim && sim.areas[a.id];
     const running = T && T.area === a.id;
@@ -1760,7 +1809,7 @@ VIEWS.panel = function(){
     if (r) st = `<span class="st done">${r.sc}/10</span>`;
     else if (running) st = '<span class="st run">En curso</span>';
     const dis = (r || (T && !running)) ? 'disabled' : '';
-    return `<button class="arow" data-act="${running ? 'resume' : 'area'}" data-a="${a.id}" ${dis}><span class="ab ${a.id}">${a.corto}</span><span class="nm"><b>${a.nombre}</b><small>${r ? 'Hecha ' + cuando(r.at) : (running ? 'Toca para continuar' : (a.id === 'lc' && CONFIG.cuadernillo ? '10 preguntas · con tu cuadernillo' : '10 preguntas · hasta 30 min'))}</small></span>${st}</button>`;
+    return `<button class="arow" data-act="${running ? 'resume' : 'area'}" data-a="${a.id}" ${dis}><span class="ab ${a.id}">${a.corto}</span><span class="nm"><b>${a.nombre}</b><small>${r ? 'Hecha ' + cuando(r.at) : (running ? 'Toca para continuar' : (a.id === 'lc' && lcCuad() ? '10 preguntas · con tu cuadernillo' : '10 preguntas · hasta 30 min'))}</small></span>${st}</button>`;
   }).join('') + '</div>';
   if (sim && areasDone(sim)) html += `<p class="mini" style="margin-top:8px">¿Quieres revisar tus respuestas? <button class="link" data-act="simDetail" data-sim="${sim.id}">Ver las áreas hechas</button></p>`;
   if (last) {
@@ -1769,6 +1818,7 @@ VIEWS.panel = function(){
   }
   html += `<div class="links mt">
     <button data-act="progress">Mi progreso<span>›</span></button>
+    ${last ? `<button data-act="qr" data-sim="${last.id}">Mi código para el profe<span>›</span></button>` : ''}
     <button data-act="backup">Copia de seguridad<span>›</span></button>
     ${installRow()}
     <button data-act="about">Créditos y acerca del simulador<span>›</span></button>
@@ -1777,15 +1827,64 @@ VIEWS.panel = function(){
   return html + footer();
 };
 
+function lcChoice(){
+  if (gradeOf() === 9) return '';
+  const cu = lcCuad();
+  return `<div class="card prose mt"><h3>¿Cómo quieres hacer Lectura Crítica?</h3>
+  <div class="ops" role="group" aria-label="Forma de Lectura Crítica" style="display:grid;gap:10px">
+  <button class="op" data-act="lcModo" data-m="cuad" aria-pressed="${cu}"><span class="bub">1</span><span class="ot"><b>Con los textos originales del Icfes.</b> Lees los textos y las preguntas originales del cuadernillo oficial aquí mismo en la pantalla, sin imprimir. Solo debes cargar el PDF una vez.</span></button>
+  <button class="op" data-act="lcModo" data-m="prop" aria-pressed="${!cu}"><span class="bub">2</span><span class="ot"><b>Sin cuadernillo.</b> Textos de práctica escritos para este simulador, con el formato de la prueba. Todo se lee aquí mismo.</span></button>
+  </div></div>`;
+}
 function cuadNote(area){
-  const n = POOL.filter(q => q.a === area && q.cu).length; if (!n) return '';
+  const n = POOLF().filter(q => q.a === area && q.cu).length; if (!n) return '';
   const C = CUAD[area];
-  if (area === 'lc') return `<div class="card prose mt cuadbox"><h3>Necesitas tu cuadernillo</h3><p>Los textos de Lectura Crítica están en el <b>Cuadernillo de preguntas Saber 11.°, prueba de Lectura Crítica (Icfes, ${C.año})</b>, en papel o en PDF en el celular. El simulador te dice qué página leer y qué pregunta responder; tú marcas aquí la letra, y al final ves si acertaste y por qué.</p><p class="mini">No mires la tabla de respuestas de las páginas ${C.clave} del cuadernillo: el simulador te la muestra al terminar.</p></div>`;
+  if (area === 'lc') { const P = S.prefs.lcPdf;
+    return `<div class="card prose mt cuadbox"><h3>${P ? 'Tu cuadernillo ya está en este celular' : 'Carga tu cuadernillo una sola vez'}</h3>${P
+      ? `<p>El cuadernillo de Lectura Crítica del Icfes quedó guardado. En cada pregunta verás el texto original y la pregunta en la pantalla, sin internet y sin imprimir.</p><p><button class="link" data-act="pdfLoad">Cambiar el archivo</button></p>`
+      : `<p>Los textos originales están en el <b>Cuadernillo de preguntas Saber 11.°, prueba de Lectura Crítica (Icfes, ${C.año})</b>. Lo guardas una vez en el simulador y después lo lees aquí mismo, sin internet y sin imprimir.</p><ol><li>Consigue el PDF: <a href="${CONFIG.pdfLC}" target="_blank" rel="noopener">bájalo de la página del Icfes</a> o pídeselo a tu profesor por Bluetooth o WhatsApp.</li><li>Toca el botón y elige ese archivo.</li></ol><div class="stack"><button class="btn block sec" data-act="pdfLoad">Cargar mi cuadernillo (PDF)</button></div>`}<p class="mini">No mires la tabla de respuestas de las páginas ${C.clave} del cuadernillo: el simulador te la muestra al terminar.</p></div>`; }
   return `<div class="card prose mt cuadbox"><p><b>Ten a mano tu cuadernillo de ${C.nombre} (Icfes, ${C.año}).</b> ${n} preguntas de esta área tienen fragmentos de otros autores que debes leer allí. Si te sale una, el simulador te dice la página.</p></div>`;
+}
+VIEWS.video = function(){
+  const p = prof(); const n = V.n; const tit = CONFIG.videoTit[n] || '';
+  if (n === 0) return topbar() + backBtn(V.from || (p ? 'panel' : 'home')) + `
+  <section class="hero"><p class="eyebrow">Ayuda</p><h1>${esc(tit)}</h1><p>Un recorrido corto por el simulador: dónde haces cada cosa.</p></section>
+  <div class="vidbox"><video id="vid" controls playsinline preload="auto"></video></div><p class="mini" id="vidnote"></p>
+  <div class="stack mt"><button class="btn block" id="vidgo" data-act="ayudaFin">Listo, volver</button></div>`;
+  if (!p) return VIEWS.home();
+  return topbar() + backBtn('panel') + `
+  <section class="hero"><p class="eyebrow">Antes de empezar el simulacro n.º ${n}</p><h1>${esc(tit)}</h1><p>Mira este video con atención: te da consejos y te muestra cómo resolver una pregunta tipo Icfes, paso a paso.</p></section>
+  <div class="vidbox"><video id="vid" controls playsinline preload="auto"></video></div>
+  <p class="mini" id="vidnote" style="text-align:center">${V.a ? 'Cuando termine el video podrás empezar el simulacro.' : ''}</p>
+  <div class="stack mt"><button class="btn block" id="vidgo" data-act="videoStart" ${V.a && !(p.vistos || {})[n] ? 'disabled' : ''}>${V.a ? 'Empezar el simulacro' : 'Listo, volver'}</button></div>`;
+};
+let vidURL = null;
+async function afterVideo(){
+  const v = document.getElementById('vid'); if (!v) return;
+  const go = document.getElementById('vidgo'), note = document.getElementById('vidnote');
+  const ok = () => { if (go) go.disabled = false; };
+  v.addEventListener('error', ok);
+  v.addEventListener('ended', () => { const p = prof(); if (p) { p.vistos = p.vistos || {}; p.vistos[V.n] = Date.now(); save(); } ok(); if (note) note.textContent = '¡Muy bien! Ya puedes empezar.'; });
+  try {
+    const r = await fetch(CONFIG.videos[V.n]); if (!r.ok) throw new Error('nf');
+    const b = await r.blob(); if (!v.isConnected) return;
+    if (vidURL) URL.revokeObjectURL(vidURL); vidURL = URL.createObjectURL(b); v.src = vidURL;
+  } catch (e) {
+    v.parentNode.innerHTML = '<p class="vidmsg">El video no está guardado en este celular todavía. Se guarda solo la próxima vez que abras el simulador con internet. Por ahora puedes empezar igual.</p>';
+    ok();
+  }
+}
+// Con internet, guarda en el celular el video del próximo simulacro para verlo después sin conexión.
+function prefetchVideo(){
+  try {
+    const p = prof(); if (!p || !navigator.onLine) return;
+    const n = p.cur ? p.cur.n : (p.hist || []).length + 1;
+    [n, n + 1].forEach(k => { if (CONFIG.videos[k]) fetch(CONFIG.videos[k]).catch(() => {}); });
+  } catch (e) {}
 }
 VIEWS.areaIntro = function(){
   const p = prof(); const a = AREA[V.a];
-  const all = POOL.filter(q => q.a === a.id);
+  const all = POOLF().filter(q => q.a === a.id);
   const vistas = all.filter(q => (p.seen || {})[q.id]).length;
   return topbar() + backBtn('panel') + `
   <section class="hero"><div class="row"><span class="ab ${a.id}">${a.corto}</span><p class="eyebrow" style="margin:0">Simulacro n.º ${p.cur ? p.cur.n : (p.hist || []).length + 1}</p></div><h1 style="margin-top:10px">${a.nombre}</h1><p>${a.desc}</p></section>
@@ -1797,6 +1896,7 @@ VIEWS.areaIntro = function(){
     <li>Puedes salir cuando quieras: tu avance se guarda y el reloj se detiene.</li>
     <li>Al final verás tus errores con la respuesta correcta y su explicación.</li></ul>
     <p class="mini">Banco de ${a.nombre}: ${all.length} preguntas. Ya has visto ${vistas}; primero te saldrán las que no has visto.</p></div>
+  ${a.id === 'lc' ? lcChoice() : ''}
   ${cuadNote(a.id)}
   <div class="stack mt"><button class="btn block" data-act="start" data-a="${a.id}">Empezar ${a.nombre}</button></div>`;
 };
@@ -1818,11 +1918,11 @@ VIEWS.test = function(){
     const C = CUAD[q.cu]; const B = u.b && BI[u.b];
     if (B) {
       const nums = u.q.map(id => QI[id].n);
-      const lab = `Abre tu cuadernillo de ${C.nombre}${multi ? ' · ' + mmss(CONFIG.segPorPregunta * u.q.length) + ' para el bloque' : ''}`;
-      h += `<section class="ctx" id="ctx"><div class="ctx-h">${lab}</div><div class="ctx-b"><p class="cuad">Lee ${B.tipo} <b>${esc(B.t)}</b> en la <b>página ${B.pg}</b>.</p>${multi ? `<p class="mini">En este bloque respondes las preguntas ${nums.slice(0, -1).join(', ')} y ${nums[nums.length - 1]} del cuadernillo.</p>` : ''}</div></section>`;
+      const lab = `Texto original del Icfes${multi ? ' · ' + mmss(CONFIG.segPorPregunta * u.q.length) + ' para el bloque' : ''}`;
+      h += `<section class="ctx" id="ctx"><div class="ctx-h">${lab}</div><div class="ctx-b">${lcPages(B, u, q)}${multi ? `<p class="mini">Con este texto respondes las preguntas ${nums.slice(0, -1).join(', ')} y ${nums[nums.length - 1]} del cuadernillo.</p>` : ''}</div></section>`;
     }
     h += `<section class="qcard" id="qcard"><div class="qlabel">Pregunta ${q.n} del cuadernillo <small>(${num} de ${total})</small></div>
-      <div class="stem cuadq">${B ? `Busca la <b>pregunta ${q.n}</b> en la <b>página ${q.pg}</b>, léela y marca la letra de tu respuesta.` : `Esta pregunta se responde con tu <b>cuadernillo de ${C.nombre}</b>. Busca la <b>pregunta ${q.n}</b> en la <b>página ${q.pg}</b>, lee el fragmento y la pregunta, y marca la letra de tu respuesta.`}</div>`;
+      <div class="stem cuadq">${B ? `Lee arriba la <b>pregunta ${q.n}</b> y marca aquí la letra de tu respuesta.` : `Esta pregunta se responde con tu <b>cuadernillo de ${C.nombre}</b>. Busca la <b>pregunta ${q.n}</b> en la <b>página ${q.pg}</b>, lee el fragmento y la pregunta, y marca la letra de tu respuesta.`}</div>`;
     h += optionsHTML(q, null, T.ans[qid]) + '</section>';
   } else {
   if (u.b) {
@@ -1847,7 +1947,7 @@ VIEWS.test = function(){
   return h;
 };
 function optionsHTML(q, perm, ans){
-  if (q.oi || q.cu) {
+  if (q.oi || q.cu || q.ep) {
     return (q.oi ? figs([q.oi]) : '') + `<div class="ops letters" role="group" aria-label="Opciones">${LET.slice(0, nOpts(q)).split('').map((L, i) => `<button class="op" data-act="ans" data-i="${i}" aria-pressed="${ans === i}"><span class="bub">${L}</span></button>`).join('')}</div>`;
   }
   const ord = orderOf(q, perm);
@@ -1856,6 +1956,7 @@ function optionsHTML(q, perm, ans){
 let ctxObs = null;
 function afterTest(){
   const p = prof(); if (!p || !p.test) return;
+  document.querySelectorAll('.pdfpages[data-pages]').forEach(el => drawInline(el));
   startTimer(); keepAwake(true);
   const ctx = document.getElementById('ctx'), vt = document.getElementById('vertxt');
   if (ctxObs) { ctxObs.disconnect(); ctxObs = null; }
@@ -1867,6 +1968,7 @@ function afterTest(){
 }
 function nextUnit(){
   const p = prof(), T = p.test;
+  closePdf();
   T.u++; T.i = 0; save();
   if (T.u >= T.units.length) { finishArea(); return; }
   go('test');
@@ -1900,17 +2002,17 @@ function reviewItem(q, ans, perm, num){
   const k = keyIdx(q); const ok = ans === k; const blank = ans == null;
   const st = ok ? 'ok' : (blank ? 'na' : 'bad');
   const lab = ok ? 'Correcta' : (blank ? 'Sin responder' : 'Incorrecta');
-  const short = q.cu ? `Pregunta ${q.n} del cuadernillo de ${CUAD[q.cu].nombre}` + (q.b && BI[q.b] ? ' · ' + plain(BI[q.b].t) : '') : plain(q.s).slice(0, 140);
+  const short = q.ep ? `Evaluar para Avanzar ${q.ep}.°, cuadernillo ${q.ec}, pregunta ${q.n}` : q.cu ? `Pregunta ${q.n} del cuadernillo de ${CUAD[q.cu].nombre}` + (q.b && BI[q.b] ? ' · ' + plain(BI[q.b].t) : '') : plain(q.s).slice(0, 140);
   let body = '';
   if (q.cu) {
     const B = q.b && BI[q.b];
-    body += `<p class="cuad">Pregunta <b>${q.n}</b> del cuadernillo de ${CUAD[q.cu].nombre} (página ${q.pg})${B ? `, sobre ${B.tipo} <b>${esc(B.t)}</b> de la página ${B.pg}` : ''}. Vuelve a leerla en tu cuadernillo.</p>`;
+    body += `<p class="cuad">Pregunta <b>${q.n}</b> del cuadernillo de ${CUAD[q.cu].nombre} (página ${q.pg})${B ? `, sobre ${B.tipo} <b>${esc(B.t)}</b> de la página ${B.pg}` : ''}.</p><p>${B ? `<button class="link" data-act="verPdf" data-f="${B.pg}" data-t="${Math.max(Number(B.pg), Number(q.pg))}">Volver a leer el texto y la pregunta</button>` : `<button class="link" data-act="verPdf" data-f="${q.pg}" data-t="${q.pg}">Volver a leer la pregunta</button>`}</p>`;
     body += `<p><b>Tu respuesta:</b> ${blank ? 'sin responder' : LET[ans]} · <b>Respuesta correcta:</b> ${LET[k]}</p>`;
   } else {
   if (q.b && BI[q.b]) body += `<details class="ctxd"><summary>Ver el texto o la situación</summary><div class="ctx-b">${'<p class="tit">' + esc(BI[q.b].t) + '</p>' + fx(BI[q.b].c) + figs(BI[q.b].im)}</div></details>`;
   body += stemHTML(q);
-  if (q.oi) {
-    body += figs([q.oi]) + `<p><b>Tu respuesta:</b> ${blank ? 'sin responder' : LET[ans]} · <b>Respuesta correcta:</b> ${LET[k]}</p>`;
+  if (q.oi || q.ep) {
+    body += (q.oi ? figs([q.oi]) : '') + `<p><b>Tu respuesta:</b> ${blank ? 'sin responder' : LET[ans]} · <b>Respuesta correcta:</b> ${LET[k]}</p>`;
   } else {
     const ord = orderOf(q, perm);
     body += '<div class="ops">' + ord.map((oi, d) => {
@@ -1925,7 +2027,8 @@ function reviewItem(q, ans, perm, num){
   body += `<div class="why"><h4>Por qué</h4><p>${q.e}</p></div>`;
   body += `<p class="skill"><b>Habilidad:</b> ${esc(sk[0])}${sk[1] ? `<small>Afirmación del Icfes: ${esc(sk[1])}</small>` : ''}</p>`;
   const src = q.b && BI[q.b] && BI[q.b].src ? ' Texto: ' + esc(BI[q.b].src) : '';
-  body += (q.a === 'lc' && !q.cu) ? '<p class="fuente">Pregunta de práctica elaborada para este simulador (no es del Icfes).</p>'
+  body += q.ep ? `<p class="fuente">Fuente: Icfes (2023). Evaluar para Avanzar ${q.ep}.°, cuadernillo ${q.ec} de ${EPAREA[q.a]}, pregunta ${q.n}. Clave y explicación tomadas de la Guía de orientación del Icfes.</p>`
+    : (q.a === 'lc' && !q.cu) ? '<p class="fuente">Pregunta de práctica elaborada para este simulador (no es del Icfes).</p>'
     : `<p class="fuente">Fuente: ${esc(FUENTE[q.a])}${q.x ? ', ' + esc(q.x) : ''}, pregunta ${q.n}.${src} Explicación elaborada para este simulador.</p>`;
   return `<details class="rev" ${ok ? '' : 'open'}><summary><span class="rb ${st}">${num}</span><span class="rs">${esc(short)}</span><span class="rt">${lab}</span></summary><div class="rev-b">${body}</div></details>`;
 }
@@ -1951,6 +2054,7 @@ VIEWS.simResult = function(){
   }).join('') + '</div></div>';
   const low = sorted.filter(a => sim.areas[a.id].sc < 10).slice(0, 2);
   if (low.length) h += `<div class="card mt"><h3>Para reforzar</h3><p>Tus áreas más bajas fueron <b>${low.map(a => a.nombre).join('</b> y <b>')}</b>. Revisa sus explicaciones antes del próximo simulacro.</p></div>`;
+  h += `<div class="banner mt qrban"><div><b>Muéstrale tu código al profe</b>Así queda registrado tu puntaje en la lista del curso.</div><span class="sp"></span><button class="btn" data-act="qr" data-sim="${sim.id}">Ver mi código</button></div>`;
   h += `<div class="stack mt2"><button class="btn block" data-act="progress">Ver mi progreso</button><button class="btn sec block" data-act="simDetail" data-sim="${sim.id}">Revisar las preguntas</button><button class="btn sec block" data-act="panel">Volver al panel</button></div>`;
   return h;
 };
@@ -2108,7 +2212,7 @@ async function doRestore(code){
 }
 
 VIEWS.about = function(){
-  const c = {}; POOL.forEach(q => c[q.a] = (c[q.a] || 0) + 1);
+  const c = {}; BANK.q.filter(q => !q.cu).forEach(q => c[q.a] = (c[q.a] || 0) + 1); const lcO = poolLC(true).length, lcP = poolLC(false).length;
   return topbar() + backBtn(prof() ? 'panel' : 'home') + `
   <section class="hero"><h1>Créditos</h1><p>${esc(CONFIG.sub)}. Uso gratuito, con fines exclusivamente académicos.</p></section>
   <div class="card prose credits"><p class="eyebrow">Autor</p><p class="autor">${esc(CONFIG.autor)}</p><p class="mini">${esc(CONFIG.autorRol)}</p>
@@ -2119,8 +2223,11 @@ VIEWS.about = function(){
     <li><b>Ciencias Naturales:</b> ${c.cie} preguntas. Icfes, <i>Cuadernillo de preguntas Saber 11.°, prueba de Ciencias Naturales</i> (2026).</li>
     <li><b>Sociales y Ciudadanas:</b> ${c.soc} preguntas. Icfes, <i>Cuadernillo de preguntas Saber 11.°, prueba de Sociales y Ciudadanas</i> (2021).</li>
     <li><b>Inglés:</b> ${c.ing} preguntas. Icfes, <i>Cuadernillo de preguntas Saber 11.°, prueba de Inglés</i> (2024). Se corrigieron errores de digitación del texto “Jonathan's trip to Colombia” y se omitió la pregunta 21 del Examen 2, cuya clave publicada no coincide con el texto.</li>
-    ${CONFIG.cuadernillo ? `<li><b>Lectura Crítica:</b> ${c.lc} preguntas. Icfes, <i>Cuadernillo de preguntas Saber 11.°, prueba de Lectura Crítica</i> (2026). Sus textos son de otros autores (libros, artículos, caricaturas e infografías), así que el simulador no los copia: el estudiante los lee en el cuadernillo y aquí marca su respuesta. Lo mismo pasa con 4 preguntas de Sociales.</li>`
-    : `<li><b>Lectura Crítica:</b> ${c.lc} preguntas de práctica <b>elaboradas para este simulador</b>, con el formato de la prueba. No son del Icfes: los textos del cuadernillo oficial de Lectura Crítica son de otros autores y no se copiaron aquí.</li>`}</ul>
+    <li><b>Lectura Crítica con cuadernillo:</b> ${lcO} preguntas originales. Icfes, <i>Cuadernillo de preguntas Saber 11.°, prueba de Lectura Crítica</i> (2026). Sus textos son de otros autores (libros, artículos, caricaturas e infografías), así que el simulador no los copia: el estudiante guarda en su celular el PDF oficial del Icfes y el simulador le muestra, junto a cada pregunta, las páginas originales de ese PDF.</li>
+    <li><b>Evaluar para Avanzar (grados 9.° y 10.°):</b> ${BANK.q.filter(q => q.ep).length} preguntas de los cuadernillos 1 y 2 de 9.°, 10.° y 11.°. Icfes (2023), <i>Evaluar para Avanzar</i>. Cada pregunta se muestra como imagen del cuadernillo original, sin modificarla; la clave y la explicación vienen de la <i>Guía de orientación</i> del Icfes. Las preguntas de Lectura Crítica cuyos textos son de otros autores no se incluyen.</li>
+    <li><b>Preparador por grado:</b> 9.° practica con Evaluar para Avanzar 9.°; 10.° con Evaluar para Avanzar 10.° y 11.° y con Saber 11.°; 11.° con Saber 11.°.</li>
+    <li><b>Lector de PDF:</b> PDF.js de Mozilla (licencia Apache 2.0). <b>Códigos QR:</b> qrcode-generator de Kazuhiko Arase (licencia MIT) y jsQR de Cosmo Wolfe (licencia Apache 2.0).</li>
+    <li><b>Lectura Crítica sin cuadernillo:</b> ${lcP} preguntas de práctica <b>elaboradas para este simulador</b>, con el formato de la prueba. No son del Icfes.</li></ul>
     <p>Las preguntas del Icfes se usan con fines académicos y sin ánimo de lucro, citando siempre al Icfes como fuente (<i>www.icfes.gov.co</i>). Las explicaciones de cada respuesta fueron escritas para este simulador.</p>
     <p><b>Este simulador no es un producto oficial del Icfes</b> y su puntaje de 0 a 50 no equivale al puntaje del examen Saber 11.°.</p></div>
   <div class="card prose mt"><h3>Cómo funciona</h3><ul>
@@ -2130,6 +2237,138 @@ VIEWS.about = function(){
     <p class="mini">${esc(CONFIG.version)}</p></div>`;
 };
 
+/* ---------- Código QR del estudiante ---------- */
+const QR_AREAS = ['mat', 'lc', 'soc', 'cie', 'ing'];
+function qrText(p, sim){
+  const d = new Date(sim.end || Date.now()); const f = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const clean = x => String(x || '').replace(/[|\n\r]/g, ' ').trim();
+  return ['SS1', clean(p.id), clean(p.name).slice(0, 60), p.grade || '', sim.n, f, QR_AREAS.map(a => sim.areas[a] ? sim.areas[a].sc : '').join(','), sim.end ? sim.total : ''].join('|');
+}
+function parseQr(t){
+  const x = String(t || '').split('|'); if (x[0] !== 'SS1' || x.length < 8) return null;
+  const sc = x[6].split(',').map(v => v === '' ? null : Number(v));
+  if (sc.length !== 5 || !x[2]) return null;
+  return {pid:x[1], name:x[2], grade:Number(x[3]) || null, n:Number(x[4]) || 0, date:x[5], sc, total:x[7] === '' ? null : Number(x[7])};
+}
+VIEWS.qr = function(){
+  const p = prof(); if (!p) return VIEWS.home();
+  const sim = V.sim ? findSim(p, V.sim) : (p.hist || [])[(p.hist || []).length - 1];
+  if (!sim || !sim.end) return topbar() + backBtn('panel') + `<section class="hero"><h1>Tu código para el profe</h1><p>Cuando termines las 5 áreas de un simulacro, aquí aparece tu código.</p></section>`;
+  return topbar() + backBtn('panel') + `
+  <section class="hero"><p class="eyebrow">Simulacro n.º ${sim.n} · ${sim.total} de 50</p><h1>Tu código para el profe</h1><p>Muéstrale esta pantalla al profe para que la escanee con la tablet. Sube el brillo si no la lee.</p></section>
+  <div class="card qrbox"><div id="qrimg" aria-label="Código QR con tu resultado"></div><p class="mini"><b>${esc(p.name)}</b> · ${esc(gradoTxt(p.grade))}</p></div>`;
+};
+function afterQr(){
+  const el = document.getElementById('qrimg'); if (!el) return;
+  const p = prof(); const sim = V.sim ? findSim(p, V.sim) : (p.hist || [])[(p.hist || []).length - 1];
+  if (!sim) return;
+  const draw = () => { try { const q = qrcode(0, 'M'); q.addData(unescape(encodeURIComponent(qrText(p, sim)))); q.make(); el.innerHTML = q.createSvgTag({cellSize:6, margin:3, scalable:true}); } catch (e) { el.textContent = 'No se pudo crear el código.'; } };
+  if (window.qrcode) draw(); else loadScript('qrcode.js').then(draw).catch(() => { el.textContent = 'No se pudo crear el código. Abre el simulador una vez con internet.'; });
+}
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+
+/* ---------- Modo docente ---------- */
+VIEWS.docLogin = function(){
+  return topbar() + backBtn(S.active ? 'panel' : 'home') + `
+  <section class="hero"><p class="eyebrow">Modo docente</p><h1>Escribe el código de docentes</h1><p>Con este modo, la tablet de los docentes escanea el código de cada estudiante y arma la lista de resultados por grado, sin internet.</p></section>
+  <div class="card stack"><label class="field" for="dcod">Código<input id="dcod" type="password" autocomplete="off" inputmode="numeric"></label><button class="btn block" data-act="docEntrar">Entrar</button></div>`;
+};
+function docRows(){ return (S.doc || []).slice().sort((a, b) => (a.grade || 99) - (b.grade || 99) || a.name.localeCompare(b.name, 'es') || a.n - b.n); }
+VIEWS.docente = function(){
+  if (!S.prefs.doc) return VIEWS.docLogin();
+  const rows = docRows(); const by = {};
+  rows.forEach(r => { const g = r.grade || 0; (by[g] = by[g] || {}); (by[g][r.pid] = by[g][r.pid] || []).push(r); });
+  let h = topbar() + backBtn(S.active ? 'panel' : 'home') + `
+  <section class="hero"><p class="eyebrow">Modo docente</p><h1>Resultados de los estudiantes</h1><p>${rows.length ? rows.length + (rows.length === 1 ? ' resultado guardado' : ' resultados guardados') + ' en esta tablet.' : 'Todavía no hay resultados. Escanea el código del estudiante cuando termine su simulacro.'}</p></section>
+  <div class="stack"><button class="btn block" data-act="docScan">Escanear código de un estudiante</button>
+  <button class="btn sec block" data-act="docCsv" ${rows.length ? '' : 'disabled'}>Enviar la lista a Drive</button></div>
+  <p class="mini mt">Al tocar «Enviar la lista a Drive», elige <b>Drive</b> y guarda el archivo en la carpeta <b>${esc(CONFIG.carpetaDrive)}</b>.</p>`;
+  Object.keys(by).sort((a, b) => a - b).forEach(g => {
+    h += `<h2 class="mt2">${g > 0 ? 'Grado ' + g + '.°' : 'Sin grado'}</h2><div class="stack mt">`;
+    Object.values(by[g]).forEach(list => {
+      list.sort((a, b) => a.n - b.n); const last = list[list.length - 1]; const first = list[0];
+      const d = list.length > 1 && last.total != null && first.total != null ? last.total - first.total : null;
+      h += `<div class="card docrow"><div class="row"><b>${esc(last.name)}</b><span class="sp"></span>${last.total != null ? `<span class="total">${last.total}<small> /50</small></span>` : ''}</div>
+      <p class="mini">${list.length === 1 ? '1 simulacro' : list.length + ' simulacros'} · último: n.º ${last.n}${d != null ? ' · ' + (d > 0 ? 'subió ' + d : d < 0 ? 'bajó ' + (-d) : 'igual') + ' desde el primero' : ''}</p>
+      <p class="mini">${QR_AREAS.map((a, i) => AREA[a].corto + ' ' + (last.sc[i] == null ? '·' : last.sc[i])).join('  ')}</p></div>`;
+    });
+    h += '</div>';
+  });
+  if (V.ask === 'borrar') h += `<div class="card mt danger"><h3>¿Borrar toda la lista?</h3><p>Primero envíala a Drive para no perderla.</p><div class="row"><button class="btn sec" data-act="docBorrarNo">No</button><button class="btn warn" data-act="docBorrarSi">Sí, borrar</button></div></div>`;
+  h += `<div class="links mt2">${rows.length ? '<button data-act="docBorrar">Borrar la lista de esta tablet<span>›</span></button>' : ''}<button data-act="docSalir">Salir del modo docente<span>›</span></button></div>`;
+  return h;
+};
+VIEWS.docScan = function(){
+  return topbar() + backBtn('docente') + `
+  <section class="hero"><p class="eyebrow">Modo docente</p><h1>Escanea el código</h1><p>Apunta la cámara al código del estudiante. Cuando lo lea, suena y aparece su nombre.</p></section>
+  <div class="scanbox"><video id="scv" playsinline muted></video><canvas id="scc" hidden></canvas></div>
+  <p class="mini" id="scmsg" style="text-align:center">Abriendo la cámara…</p>
+  <div class="stack mt"><button class="btn block" data-act="docScanFin">Terminar</button></div>`;
+};
+let scanStream = null, scanTimer = null, scanLast = '';
+function stopScan(){ if (scanTimer) { clearInterval(scanTimer); scanTimer = null; } if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } }
+async function afterScan(){
+  const v = document.getElementById('scv'), c = document.getElementById('scc'), m = document.getElementById('scmsg'); if (!v) return;
+  try { scanStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false}); }
+  catch (e) { m.textContent = 'No se pudo abrir la cámara. Revisa que el navegador tenga permiso para usarla.'; return; }
+  v.srcObject = scanStream; await v.play().catch(() => {});
+  let det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({formats:['qr_code']}); } catch (e) { det = null; }
+  if (!det && !window.jsQR) { try { await loadScript('jsQR.js'); } catch (e) {} }
+  m.textContent = 'Buscando el código…';
+  const ctx = c.getContext('2d', {willReadFrequently:true});
+  scanTimer = setInterval(async () => {
+    if (!v.videoWidth || V.name !== 'docScan') return;
+    let txt = null;
+    try {
+      if (det) { const r = await det.detect(v); if (r && r[0]) txt = r[0].rawValue; }
+      else if (window.jsQR) { const w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth); c.width = w; c.height = h; ctx.drawImage(v, 0, 0, w, h); const r = jsQR(ctx.getImageData(0, 0, w, h).data, w, h); if (r) txt = r.data; }
+    } catch (e) {}
+    if (!txt || txt === scanLast) return;
+    try { txt = decodeURIComponent(escape(txt)); } catch (e) {}
+    const r = parseQr(txt);
+    if (!r) { m.textContent = 'Ese código no es del simulador.'; return; }
+    scanLast = txt;
+    S.doc = (S.doc || []).filter(x => !(x.pid === r.pid && x.n === r.n));
+    r.at = Date.now(); S.doc.push(r); save();
+    try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
+    beep();
+    m.innerHTML = `<b>Guardado:</b> ${esc(r.name)} · simulacro n.º ${r.n}${r.total != null ? ' · ' + r.total + ' de 50' : ''}. Puedes escanear el siguiente.`;
+  }, 300);
+}
+function beep(){ try { const A = new (window.AudioContext || window.webkitAudioContext)(); const o = A.createOscillator(); o.frequency.value = 880; o.connect(A.destination); o.start(); setTimeout(() => { o.stop(); A.close(); }, 140); } catch (e) {} }
+function csvText(){
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const fmt = f => f && f.length === 8 ? f.slice(6) + '/' + f.slice(4, 6) + '/' + f.slice(0, 4) : '';
+  const head = ['Grado', 'Estudiante', 'Simulacro', 'Fecha', 'Matemáticas', 'Lectura Crítica', 'Sociales y Ciudadanas', 'Ciencias Naturales', 'Inglés', 'Total de 50', 'Escaneado'];
+  const rows = docRows().map(r => [r.grade || '', r.name, r.n, fmt(r.date)].concat(r.sc.map(x => x == null ? '' : x)).concat([r.total == null ? '' : r.total, new Date(r.at).toLocaleString('es-CO')]));
+  return '\ufeff' + [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n');
+}
+async function shareCsv(){
+  const d = new Date(); const name = `resultados-simulacro-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.csv`;
+  const blob = new Blob([csvText()], {type:'text/csv'});
+  try {
+    const f = new File([blob], name, {type:'text/csv'});
+    if (navigator.canShare && navigator.canShare({files:[f]})) { await navigator.share({files:[f], title:'Resultados del simulacro'}); toast('Elige Drive y la carpeta ' + CONFIG.carpetaDrive + '.'); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  toast('Se descargó el archivo. Súbelo a Drive, a la carpeta ' + CONFIG.carpetaDrive + '.');
+}
+
+/* ---------- Banco de imágenes sin internet ---------- */
+let bankBusy = false;
+async function prefetchBank(){
+  try {
+    if (bankBusy || !navigator.onLine || !('caches' in window)) return;
+    const g = gradeOf(); if (g === 11) return;
+    const ids = new Set(); BANK.q.filter(q => q.ep && inGrade(q, g)).forEach(q => { (q.im || []).forEach(i => ids.add(i)); if (q.b && BI[q.b]) (BI[q.b].im || []).forEach(i => ids.add(i)); });
+    const urls = [...ids].map(i => IMG[i]).filter(Boolean);
+    const done = (S.prefs.bank || {})[g]; if (done === urls.length) return;
+    bankBusy = true; const c = await caches.open('simulacro-saber-bank-v1'); let n = 0;
+    for (const u of urls) { if (!(await c.match(u))) { try { const r = await fetch(u); if (r.ok) await c.put(u, r); } catch (e) { bankBusy = false; return; } } n++; }
+    S.prefs.bank = S.prefs.bank || {}; S.prefs.bank[g] = urls.length; save(); bankBusy = false;
+  } catch (e) { bankBusy = false; }
+}
+
 /* ---------- Acciones ---------- */
 const ACT = {
   home(){ S.active = null; save(); go('home'); },
@@ -2138,7 +2377,28 @@ const ACT = {
   pick(t){ S.active = t.dataset.id; save(); go('panel'); },
   panel(){ go('panel'); },
   area(t){ const p = prof(); if (p.test && p.test.area !== t.dataset.a) { toast('Primero termina o abandona la prueba en curso.'); return; } go('areaIntro', {a:t.dataset.a}); },
-  start(t){ startArea(t.dataset.a); },
+  start(t){
+    const p = prof(); const n = p.cur ? 0 : (p.hist || []).length + 1;
+    if (n && CONFIG.videos[n] && !(p.vistos || {})[n]) { go('video', {a:t.dataset.a, n}); return; }
+    startArea(t.dataset.a);
+  },
+  verVideo(t){ go('video', {n:Number(t.dataset.n)}); },
+  ayuda(){ const from = ['home', 'panel', 'progress', 'about', 'backup', 'newProfile', 'docente', 'qr'].indexOf(V.name) >= 0 ? V.name : null; go('video', {n:0, from}); },
+  ayudaFin(){ go(V.from || (prof() ? 'panel' : 'home')); },
+  qr(t){ go('qr', {sim:t.dataset.sim || null}); },
+  docente(){ go(S.prefs.doc ? 'docente' : 'docLogin'); },
+  docEntrar(){ const i = document.getElementById('dcod'); const v = (i && i.value || '').trim().toLowerCase(); if (v && v === String(CONFIG.codigoDocente).toLowerCase()) { S.prefs.doc = true; save(); go('docente'); } else { toast('Ese código no es correcto.'); } },
+  docSalir(){ S.prefs.doc = false; save(); stopScan(); go(S.active ? 'panel' : 'home'); },
+  docScan(){ go('docScan'); },
+  docScanFin(){ stopScan(); go('docente'); },
+  docCsv(){ shareCsv(); },
+  docBorrar(){ go('docente', {ask:'borrar'}); },
+  docBorrarSi(){ S.doc = []; save(); go('docente'); toast('Lista borrada.'); },
+  docBorrarNo(){ go('docente'); },
+  videoStart(){ const p = prof(); if (!p) return; p.vistos = p.vistos || {}; p.vistos[V.n] = Date.now(); save(); if (V.a) startArea(V.a); else go('panel'); },
+  pdfLoad(){ const i = document.getElementById('pdfin'); if (i) i.click(); },
+  verPdf(t){ openPdf(Number(t.dataset.f), Number(t.dataset.t)); },
+  lcModo(t){ S.prefs.lc = t.dataset.m === 'cuad' ? 'cuad' : 'prop'; save(); render(true); },
   resume(){ const p = prof(); if (p && p.test) go('test'); else go('panel'); },
   exitTest(){ save(); go('panel'); toast('Tu avance quedó guardado. El reloj se detuvo.'); },
   abandon(){ go('panel', {ask:'abandon'}, true); },
@@ -2233,8 +2493,135 @@ document.getElementById('zoom').addEventListener('click', e => {
   else if (b.dataset.z === 'close') { document.getElementById('zoom').hidden = true; }
 });
 
+/* ---------- Cuadernillo en PDF guardado en el celular ---------- */
+// El simulador no copia los textos del Icfes: el estudiante guarda el PDF oficial y aquí se muestra la página que toca.
+let pdfDoc = null, pdfLibP = null, pv = {from:0, to:0, z:1, tok:null};
+function idb(){ return new Promise((res, rej) => { if (!('indexedDB' in window)) return rej(new Error('noidb')); const r = indexedDB.open('simsaber-pdf', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbGet(k){ const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('f').objectStore('f').get(k); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); }
+async function idbPut(k, v){ const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction('f', 'readwrite'); tx.objectStore('f').put(v, k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); }); }
+function pdfLib(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (!pdfLibP) pdfLibP = new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'pdf.min.js';
+    sc.onload = () => { if (!window.pdfjsLib) { pdfLibP = null; return rej(new Error('nolib')); } window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js'; res(window.pdfjsLib); };
+    sc.onerror = () => { pdfLibP = null; rej(new Error('nolib')); };
+    document.head.appendChild(sc);
+  });
+  return pdfLibP;
+}
+async function pdfOpen(buf){ const L = await pdfLib(); return L.getDocument({data:new Uint8Array(buf), isEvalSupported:false}).promise; }
+async function pageText(doc, i){ const pg = await doc.getPage(i); const tc = await pg.getTextContent(); return tc.items.map(x => x.str).join(' '); }
+// Busca en qué hoja del PDF está la página 6 impresa (texto «Johnny») y lo confirma con la página 8 (la avispa).
+async function findOff(doc){
+  const n = Math.min(doc.numPages, 18);
+  for (let i = 1; i <= n; i++) {
+    if (!/Johnny/.test(await pageText(doc, i))) continue;
+    const off = i - 6, j = 8 + off;
+    if (j >= 1 && j <= doc.numPages && /avispa|Woolridge|Instinto/i.test(await pageText(doc, j))) return off;
+  }
+  return null;
+}
+async function getDoc(){
+  if (pdfDoc) return pdfDoc;
+  let r = null; try { r = await idbGet('lc'); } catch (e) {}
+  if (r && r.buf) { pdfDoc = await pdfOpen(r.buf.slice(0)); return pdfDoc; }
+  return null;
+}
+async function openPdf(from, to){
+  const box = document.getElementById('pdfv'); const w = box.querySelector('.zw');
+  if (!(from > 0)) return; if (!(to >= from)) to = from;
+  pv = {from, to, z:1, tok:null}; box.hidden = false;
+  try { history.pushState({p:1}, ''); } catch (e) {}
+  box.querySelector('.pt').textContent = from === to ? `Página ${from}` : `Páginas ${from} a ${to}`;
+  w.innerHTML = '<p class="pmsg">Abriendo el cuadernillo…</p>';
+  try {
+    const doc = await getDoc();
+    if (!doc) { w.innerHTML = '<p class="pmsg">Todavía no has cargado el cuadernillo en este celular. Sal de la prueba (tu avance se guarda), entra a Lectura Crítica y toca «Cargar mi cuadernillo (PDF)».</p>'; return; }
+    await drawPdf();
+  } catch (e) { w.innerHTML = '<p class="pmsg">No se pudo abrir el cuadernillo en este celular. Si es la primera vez, abre el simulador una vez con internet para que guarde el lector de PDF.</p>'; }
+}
+async function drawPdf(){
+  const box = document.getElementById('pdfv'); if (box.hidden) return;
+  const doc = await getDoc(); if (!doc) return;
+  const w = box.querySelector('.zw'); const off = (S.prefs.lcPdf && S.prefs.lcPdf.off) || 0;
+  const tok = {}; pv.tok = tok; w.innerHTML = '';
+  const cssW = Math.max(280, (w.clientWidth || 360) - 24) * pv.z;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  for (let n = pv.from; n <= pv.to; n++) {
+    const i = n + off; if (i < 1 || i > doc.numPages) continue;
+    const pg = await doc.getPage(i); if (pv.tok !== tok) return;
+    const sc = cssW / pg.getViewport({scale:1}).width; const vp = pg.getViewport({scale:sc * dpr});
+    const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height); c.style.width = Math.floor(cssW) + 'px';
+    const lab = document.createElement('p'); lab.className = 'pnum'; lab.textContent = 'Página ' + n + ' del cuadernillo';
+    w.appendChild(lab); w.appendChild(c);
+    await pg.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+    if (pv.tok !== tok) return;
+  }
+}
+// Páginas del cuadernillo que se muestran con cada pregunta: el texto y la página de la pregunta.
+function lcPagesList(B, u, q){
+  const qp = u.q.map(id => Number(QI[id].pg)); const b = Number(B.pg); const minQ = Math.min(...qp);
+  const out = []; for (let n = b; n <= Math.max(b, minQ - 1); n++) out.push(n);
+  if (!out.includes(Number(q.pg))) out.push(Number(q.pg));
+  return out;
+}
+function lcPages(B, u, q){
+  const pages = lcPagesList(B, u, q);
+  const src = B.src ? `<p class="fuente">Texto: ${esc(B.src)} Tomado del Cuadernillo de preguntas Saber 11.°, prueba de Lectura Crítica (Icfes, 2026).</p>` : `<p class="fuente">Tomado del Cuadernillo de preguntas Saber 11.°, prueba de Lectura Crítica (Icfes, 2026).</p>`;
+  return `<div class="pdfpages" data-pages="${pages.join(',')}"><p class="pmsg">Cargando el texto original…</p></div>${src}<p class="mini">Toca una página para verla más grande.</p>`;
+}
+async function drawInline(el){
+  const pages = el.dataset.pages.split(',').map(Number);
+  let doc = null;
+  try { doc = await getDoc(); } catch (e) { doc = null; }
+  if (!el.isConnected) return;
+  if (!doc) {
+    el.innerHTML = '<p class="pmsg">Para ver aquí el texto original, primero guarda el cuadernillo de Lectura Crítica en este celular. Sal de la prueba (tu avance se guarda), entra a Lectura Crítica y toca «Cargar mi cuadernillo (PDF)».</p>';
+    return;
+  }
+  const off = (S.prefs.lcPdf && S.prefs.lcPdf.off) || 0;
+  const cssW = Math.max(260, el.clientWidth || 340); const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const frag = document.createDocumentFragment(); const jobs = [];
+  for (const n of pages) {
+    const i = n + off; if (i < 1 || i > doc.numPages) continue;
+    const pg = await doc.getPage(i); if (!el.isConnected) return;
+    const sc = (cssW * dpr) / pg.getViewport({scale:1}).width; const vp = pg.getViewport({scale:sc});
+    const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    c.dataset.act = 'verPdf'; c.dataset.f = n; c.dataset.t = n; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Página ' + n + ' del cuadernillo');
+    const lab = document.createElement('p'); lab.className = 'pnum'; lab.textContent = 'Página ' + n + ' del cuadernillo';
+    frag.appendChild(lab); frag.appendChild(c); jobs.push(() => pg.render({canvasContext:c.getContext('2d'), viewport:vp}).promise);
+  }
+  el.innerHTML = ''; el.appendChild(frag);
+  for (const j of jobs) { if (!el.isConnected) return; await j(); }
+}
+function closePdf(){ const b = document.getElementById('pdfv'); if (!b || b.hidden) return; b.hidden = true; pv.tok = null; b.querySelector('.zw').innerHTML = ''; }
+document.getElementById('pdfv').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p === 'in') { pv.z = Math.min(2.5, pv.z + 0.5); drawPdf(); }
+  else if (b.dataset.p === 'out') { pv.z = Math.max(1, pv.z - 0.5); drawPdf(); }
+  else if (b.dataset.p === 'close') closePdf();
+});
+document.getElementById('pdfin').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  toast('Revisando el archivo…');
+  try {
+    const buf = await f.arrayBuffer();
+    const doc = await pdfOpen(buf.slice(0));
+    const off = await findOff(doc);
+    if (off == null) { doc.destroy(); toast('Ese archivo no es el cuadernillo de Lectura Crítica 2026 del Icfes. Revisa que sea el correcto.'); return; }
+    await idbPut('lc', {buf, name:f.name, off, at:Date.now()});
+    if (pdfDoc && pdfDoc !== doc) { try { pdfDoc.destroy(); } catch (x) {} }
+    pdfDoc = doc; S.prefs.lcPdf = {name:f.name, off, n:doc.numPages}; save(); render(true);
+    toast('Listo. El cuadernillo quedó guardado en este celular.');
+  } catch (err) {
+    toast(err && err.message === 'nolib' ? 'No se pudo abrir el lector de PDF. Abre el simulador una vez con internet y vuelve a intentar.'
+      : (err && err.name === 'QuotaExceededError' ? 'El celular no tiene espacio para guardar el cuadernillo.' : 'No se pudo leer ese PDF. Prueba con otro archivo.'));
+  }
+});
+
 /* ---------- Inicio ---------- */
 load();
+setTimeout(prefetchVideo, 4000);
 if (S.active && !S.profiles[S.active]) S.active = null;
 Object.keys(S.profiles).forEach(id => { const p = S.profiles[id]; if (p && p.test && p.test.units && p.test.units.some(u => u.q.some(q => !QI[q]))) p.test = null; });
 V = {name: S.active ? 'panel' : 'home'};
