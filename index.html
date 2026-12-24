@@ -302,6 +302,14 @@ blockquote{margin:.7em 0;padding:.4em 0 .4em 14px;border-left:3px solid var(--li
 #pdfv .pmsg{color:#fff;max-width:520px;margin:30px auto;line-height:1.5;text-align:center}
 .pdfbtn{margin-top:10px}
 .tbtn.help{margin-right:6px}
+.introbtn{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 14px;padding:14px;border:0;border-radius:14px;background:var(--river-soft);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.introbtn span:last-child{display:flex;flex-direction:column;line-height:1.3}.introbtn small{color:var(--ink2)}
+.simtit{font-size:1.9em;margin:2px 0 10px}
+.dots{display:flex;gap:8px;margin:4px 0 10px}.dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8em;background:var(--line);color:var(--ink2)}
+.dot.ok{background:var(--river);color:var(--river-ink)}.dot.run{background:var(--sun);color:#fff}
+.simlist{display:flex;flex-direction:column;gap:8px}.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:inherit;color:var(--ink);text-align:left;width:100%}
+.srow .nm{flex:1;display:flex;flex-direction:column;line-height:1.3}.srow small{color:var(--ink2)}.srow.lock{opacity:.6}
+.sn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--ink2)}.sn.ok{background:var(--river);color:var(--river-ink)}
 .qrbox{text-align:center}.qrbox #qrimg{background:#fff;border-radius:12px;padding:10px;max-width:320px;margin:0 auto}.qrbox svg{width:100%;height:auto;display:block}
 .scanbox{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:3/4;max-height:60vh;margin:0 auto}.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
 .docrow .total{font-size:1.3em}.qrban{flex-wrap:wrap}
@@ -1408,7 +1416,8 @@ const CONFIG = {
   codigoDocente: '1207',
   carpetaDrive: 'Simulacro Saber · Resultados',
   videos: {0:'videos/ayuda.mp4', 1:'videos/simulacro-1.mp4', 2:'videos/simulacro-2.mp4', 3:'videos/simulacro-3.mp4', 4:'videos/simulacro-4.mp4', 5:'videos/simulacro-5.mp4'},
-  videoTit: {0:'Cómo usar el simulador', 1:'Consejos y un ejemplo de Matemáticas', 2:'Consejos y un ejemplo de Lectura Crítica', 3:'Consejos y un ejemplo de Ciencias Naturales', 4:'Consejos y un ejemplo de Sociales y Ciudadanas', 5:'Consejos, Inglés y manejo del tiempo'},
+  videoTit: {0:'Introducción al simulador', 1:'Consejos y un ejemplo de Matemáticas', 2:'Consejos y un ejemplo de Lectura Crítica', 3:'Consejos y un ejemplo de Ciencias Naturales', 4:'Consejos y un ejemplo de Sociales y Ciudadanas', 5:'Consejos, Inglés y manejo del tiempo'},
+  pdfLocal: 'cuadernillo-lectura-critica-2026.pdf',
   pdfLC: 'https://www.icfes.gov.co/wp-content/uploads/2026/03/16-feb-cuadernillo-de-preguntas-lectura-critica-saber-11-2026.pdf',
   porArea: 10,
   version: 'Versión 2.0 · diciembre de 2026',
@@ -1542,7 +1551,7 @@ function toast(msg){
 
 const MARK = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="var(--river)" stroke-width="2.5"/><circle cx="15" cy="15" r="7.5" fill="var(--sun)"/></svg>';
 function topbar(right){
-  const help = (V && (V.name === 'test' || (V.name === 'video' && V.n === 0))) ? '' : '<button class="tbtn help" data-act="ayuda" aria-label="Ver el video de ayuda">Ayuda</button>';
+  const help = '';
   return `<header class="top"><button class="brand" data-act="brand" aria-label="Ir al inicio">${MARK}<span>${esc(CONFIG.nombre)}</span></button><span class="sp"></span>${help}${right || ''}</header>`;
 }
 const backBtn = (to, txt) => `<button class="back" data-act="${to}">‹ ${txt || 'Volver'}</button>`;
@@ -1758,6 +1767,7 @@ VIEWS.home = function(){
   if (!ids.length) return VIEWS.newProfile(true);
   return topbar() + installBanner() + `
   <section class="hero"><p class="eyebrow">${esc(CONFIG.sub)}</p><h1>¿Quién va a practicar?</h1><p>Cada estudiante tiene su propio registro de avance en este celular.</p></section>
+  <button class="introbtn" data-act="ayuda"><span class="vidic" aria-hidden="true">▶</span><span><b>Introducción</b><small>Mira en 40 segundos cómo funciona el simulador</small></span></button>
   <div class="stack">${ids.map(id => { const p = S.profiles[id]; const nh = (p.hist || []).length; return `
     <button class="prof" data-act="pick" data-id="${esc(id)}"><span class="av">${esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(gradoTxt(p.grade))}${nh ? ' · ' + nh + (nh === 1 ? ' simulacro' : ' simulacros') : ' · sin simulacros aún'}</small></span><span class="chev">›</span></button>`; }).join('')}
   </div>
@@ -1771,6 +1781,7 @@ VIEWS.newProfile = function(first){
   ${hasAny ? backBtn('home') : ''}
   <section class="hero">${first ? `<p class="eyebrow">${esc(CONFIG.sub)}</p><h1>Prepárate para el Saber 11, a tu ritmo</h1>
     <p>Cada simulacro tiene 5 áreas con 10 preguntas al azar. Al terminar ves tu puntaje de 0 a 50, por qué fallaste cada pregunta y cómo vas mejorando. Funciona sin internet.</p>` : '<h1>Nuevo estudiante</h1>'}</section>
+  ${first ? `<button class="introbtn" data-act="ayuda"><span class="vidic" aria-hidden="true">▶</span><span><b>Introducción</b><small>Mira en 40 segundos cómo funciona el simulador</small></span></button>` : ''}
   <form id="fp" class="card stack" autocomplete="off">
     <h2>${first ? '¿Quién va a practicar?' : 'Datos del estudiante'}</h2>
     <label class="field" for="pn">Nombre completo<input id="pn" name="pn" required maxlength="60" autocomplete="name"></label>
@@ -1797,21 +1808,23 @@ VIEWS.panel = function(){
     const cur = T.units.slice(0, T.u).reduce((s, u) => s + u.q.length, 0) + T.i + 1;
     html += `<div class="banner"><div><b>Tienes ${esc(AREA[T.area].nombre)} en curso</b>Vas en la pregunta ${cur} de ${n}. El reloj está detenido.</div><span class="sp"></span><button class="btn" data-act="resume">Continuar</button></div>`;
   }
-  html += `<div class="card mt"><div class="simhead"><div><p class="eyebrow">Simulacro n.º ${nSim}${sim ? ' · empezó ' + cuando(sim.start) : ''}</p>
-    <h2>${sim ? areasDone(sim) + ' de 5 áreas hechas' : 'Haz las 5 áreas'}</h2></div><span class="sp"></span>
-    ${sim && areasDone(sim) ? `<span class="total">${simTotal(sim)}<small> /${areasDone(sim) * 10}</small></span>` : ''}</div>
-    <p class="mini">Cada área tiene ${CONFIG.porArea} preguntas y ${CONFIG.segPorPregunta / 60} minutos por pregunta. Puedes hacerlas en el orden y el día que quieras. Al completar las 5 tienes tu puntaje de 0 a 50.</p>
-    ${CONFIG.videos[nSim] ? `<div class="vidrow"><span class="vidic" aria-hidden="true">▶</span><div><b>Video de consejos</b><span>${esc(CONFIG.videoTit[nSim])}${(p.vistos || {})[nSim] ? ' · ya lo viste' : ' · míralo antes de empezar'}</span></div><button class="btn sec" data-act="verVideo" data-n="${nSim}">Ver</button></div>` : ''}</div>`;
-  html += '<div class="areas mt">' + AREAS.map(a => {
-    const r = sim && sim.areas[a.id];
-    const running = T && T.area === a.id;
-    let st = '<span class="st pend">Pendiente</span>';
-    if (r) st = `<span class="st done">${r.sc}/10</span>`;
-    else if (running) st = '<span class="st run">En curso</span>';
-    const dis = (r || (T && !running)) ? 'disabled' : '';
-    return `<button class="arow" data-act="${running ? 'resume' : 'area'}" data-a="${a.id}" ${dis}><span class="ab ${a.id}">${a.corto}</span><span class="nm"><b>${a.nombre}</b><small>${r ? 'Hecha ' + cuando(r.at) : (running ? 'Toca para continuar' : (a.id === 'lc' && lcCuad() ? '10 preguntas · con tu cuadernillo' : '10 preguntas · hasta 30 min'))}</small></span>${st}</button>`;
+  const done = sim ? areasDone(sim) : 0;
+  const nextA = sim ? (AREAS.find(a => !sim.areas[a.id]) || AREAS[0]) : AREAS[0];
+  const btnTxt = T ? 'Continuar' : (done ? 'Seguir con ' + nextA.nombre : 'Empezar el simulacro ' + nSim);
+  html += `<div class="card mt simcard"><p class="eyebrow">${sim ? 'En curso · empezó ' + cuando(sim.start) : 'Tu próximo simulacro'}</p>
+    <h2 class="simtit">Simulacro ${nSim}</h2>
+    <div class="dots" aria-label="${done} de 5 áreas hechas">${AREAS.map(a => `<span class="dot ${sim && sim.areas[a.id] ? 'ok' : (T && T.area === a.id ? 'run' : '')}" title="${a.nombre}">${a.corto}</span>`).join('')}</div>
+    <p class="mini">${done ? done + ' de 5 áreas hechas · ' + simTotal(sim) + ' puntos hasta ahora.' : 'Son 5 áreas de ' + CONFIG.porArea + ' preguntas, una después de otra. Antes de empezar verás un video corto con consejos.'}</p>
+    <button class="btn block" data-act="simGo">${esc(btnTxt)}</button>
+    ${(p.vistos || {})[nSim] && CONFIG.videos[nSim] ? `<p class="mini" style="text-align:center;margin-top:8px"><button class="link" data-act="verVideo" data-n="${nSim}">Ver otra vez el video de consejos</button></p>` : ''}</div>`;
+  const shown = Math.max(5, nSim);
+  html += '<div class="simlist mt">' + Array.from({length:shown}, (_, i) => i + 1).map(k => {
+    const h = HH[k - 1];
+    if (h) return `<button class="srow" data-act="simResult" data-sim="${h.id}"><span class="sn ok">${k}</span><span class="nm"><b>Simulacro ${k}</b><small>Terminado ${cuando(h.end)}</small></span><span class="st done">${h.total}/50</span></button>`;
+    if (k === nSim) return '';
+    return `<div class="srow lock"><span class="sn">${k}</span><span class="nm"><b>Simulacro ${k}</b><small>Se abre cuando termines el ${k - 1}</small></span><span class="st pend">🔒</span></div>`;
   }).join('') + '</div>';
-  if (sim && areasDone(sim)) html += `<p class="mini" style="margin-top:8px">¿Quieres revisar tus respuestas? <button class="link" data-act="simDetail" data-sim="${sim.id}">Ver las áreas hechas</button></p>`;
+  if (sim && done) html += `<p class="mini" style="margin-top:8px">¿Quieres revisar tus respuestas? <button class="link" data-act="simDetail" data-sim="${sim.id}">Ver las áreas hechas</button></p>`;
   if (last) {
     const d = prev ? last.total - prev.total : null;
     html += `<div class="card mt"><p class="eyebrow">Último simulacro · terminado ${cuando(last.end)}</p><div class="row"><span class="total">${last.total}<small> /50</small></span>${d != null ? deltaPill(d, ' desde el anterior') : ''}<span class="sp"></span><button class="btn sec" data-act="simResult" data-sim="${last.id}">Ver resultado</button></div></div>`;
@@ -1848,14 +1861,14 @@ function cuadNote(area){
 VIEWS.video = function(){
   const p = prof(); const n = V.n; const tit = CONFIG.videoTit[n] || '';
   if (n === 0) return topbar() + backBtn(V.from || (p ? 'panel' : 'home')) + `
-  <section class="hero"><p class="eyebrow">Ayuda</p><h1>${esc(tit)}</h1><p>Un recorrido corto por el simulador: dónde haces cada cosa.</p></section>
+  <section class="hero"><p class="eyebrow">Introducción</p><h1>${esc(tit)}</h1><p>Un recorrido corto por el simulador: dónde haces cada cosa.</p></section>
   <div class="vidbox"><video id="vid" controls playsinline preload="auto"></video></div><p class="mini" id="vidnote"></p>
   <div class="stack mt"><button class="btn block" id="vidgo" data-act="ayudaFin">Listo, volver</button></div>`;
   if (!p) return VIEWS.home();
   return topbar() + backBtn('panel') + `
   <section class="hero"><p class="eyebrow">Antes de empezar el simulacro n.º ${n}</p><h1>${esc(tit)}</h1><p>Mira este video con atención: te da consejos y te muestra cómo resolver una pregunta tipo Icfes, paso a paso.</p></section>
   <div class="vidbox"><video id="vid" controls playsinline preload="auto"></video></div>
-  <p class="mini" id="vidnote" style="text-align:center">${V.a ? 'Cuando termine el video podrás empezar el simulacro.' : ''}</p>
+  <p class="mini" id="vidnote" style="text-align:center">${V.a ? 'Mira el video completo: cuando termine podrás empezar el simulacro.' : ''}</p>
   <div class="stack mt"><button class="btn block" id="vidgo" data-act="videoStart" ${V.a && !(p.vistos || {})[n] ? 'disabled' : ''}>${V.a ? 'Empezar el simulacro' : 'Listo, volver'}</button></div>`;
 };
 let vidURL = null;
@@ -1864,6 +1877,7 @@ async function afterVideo(){
   const go = document.getElementById('vidgo'), note = document.getElementById('vidnote');
   const ok = () => { if (go) go.disabled = false; };
   v.addEventListener('error', ok);
+  if (V.obl) { let maxT = 0; v.addEventListener('timeupdate', () => { if (!v.seeking && v.currentTime > maxT) maxT = v.currentTime; }); v.addEventListener('seeking', () => { if (v.currentTime > maxT + 0.5) v.currentTime = maxT; }); }
   v.addEventListener('ended', () => { const p = prof(); if (p) { p.vistos = p.vistos || {}; p.vistos[V.n] = Date.now(); save(); } ok(); if (note) note.textContent = '¡Muy bien! Ya puedes empezar.'; });
   try {
     const r = await fetch(CONFIG.videos[V.n]); if (!r.ok) throw new Error('nf');
@@ -1884,6 +1898,7 @@ function prefetchVideo(){
 }
 VIEWS.areaIntro = function(){
   const p = prof(); const a = AREA[V.a];
+  if (a.id === 'lc' && !S.prefs.lcPdf) setTimeout(autoLoadLC, 50);
   const all = POOLF().filter(q => q.a === a.id);
   const vistas = all.filter(q => (p.seen || {})[q.id]).length;
   return topbar() + backBtn('panel') + `
@@ -2379,10 +2394,18 @@ const ACT = {
   area(t){ const p = prof(); if (p.test && p.test.area !== t.dataset.a) { toast('Primero termina o abandona la prueba en curso.'); return; } go('areaIntro', {a:t.dataset.a}); },
   start(t){
     const p = prof(); const n = p.cur ? 0 : (p.hist || []).length + 1;
-    if (n && CONFIG.videos[n] && !(p.vistos || {})[n]) { go('video', {a:t.dataset.a, n}); return; }
+    if (n && CONFIG.videos[n] && !(p.vistos || {})[n]) { go('video', {a:t.dataset.a, n, obl:true}); return; }
     startArea(t.dataset.a);
   },
   verVideo(t){ go('video', {n:Number(t.dataset.n)}); },
+  simGo(){
+    const p = prof(); if (!p) return;
+    if (p.test) { go('test'); return; }
+    const sim = p.cur; const n = sim ? sim.n : (p.hist || []).length + 1;
+    const a = sim ? (AREAS.find(x => !sim.areas[x.id]) || AREAS[0]).id : AREAS[0].id;
+    if (CONFIG.videos[n] && !(p.vistos || {})[n]) { go('video', {a, n, obl:true}); return; }
+    go('areaIntro', {a});
+  },
   ayuda(){ const from = ['home', 'panel', 'progress', 'about', 'backup', 'newProfile', 'docente', 'qr'].indexOf(V.name) >= 0 ? V.name : null; go('video', {n:0, from}); },
   ayudaFin(){ go(V.from || (prof() ? 'panel' : 'home')); },
   qr(t){ go('qr', {sim:t.dataset.sim || null}); },
@@ -2395,7 +2418,7 @@ const ACT = {
   docBorrar(){ go('docente', {ask:'borrar'}); },
   docBorrarSi(){ S.doc = []; save(); go('docente'); toast('Lista borrada.'); },
   docBorrarNo(){ go('docente'); },
-  videoStart(){ const p = prof(); if (!p) return; p.vistos = p.vistos || {}; p.vistos[V.n] = Date.now(); save(); if (V.a) startArea(V.a); else go('panel'); },
+  videoStart(){ const p = prof(); if (!p) return; p.vistos = p.vistos || {}; p.vistos[V.n] = Date.now(); save(); if (V.a) go('areaIntro', {a:V.a}); else go('panel'); },
   pdfLoad(){ const i = document.getElementById('pdfin'); if (i) i.click(); },
   verPdf(t){ openPdf(Number(t.dataset.f), Number(t.dataset.t)); },
   lcModo(t){ S.prefs.lc = t.dataset.m === 'cuad' ? 'cuad' : 'prop'; save(); render(true); },
@@ -2601,17 +2624,37 @@ document.getElementById('pdfv').addEventListener('click', e => {
   else if (b.dataset.p === 'out') { pv.z = Math.max(1, pv.z - 0.5); drawPdf(); }
   else if (b.dataset.p === 'close') closePdf();
 });
+async function savePdfBuf(buf, name){
+  const doc = await pdfOpen(buf.slice(0));
+  const off = await findOff(doc);
+  if (off == null) { doc.destroy(); return false; }
+  await idbPut('lc', {buf, name, off, at:Date.now()});
+  if (pdfDoc && pdfDoc !== doc) { try { pdfDoc.destroy(); } catch (x) {} }
+  pdfDoc = doc; S.prefs.lcPdf = {name, off, n:doc.numPages}; save();
+  return true;
+}
+// Con internet, el simulador busca solo el cuadernillo: primero una copia que el docente haya dejado junto al simulador
+// (archivo cuadernillo-lectura-critica-2026.pdf en la misma carpeta) y luego la página del Icfes, si su servidor lo permite.
+let lcAutoBusy = false;
+async function autoLoadLC(){
+  if (lcAutoBusy || S.prefs.lcPdf || !navigator.onLine) return;
+  lcAutoBusy = true;
+  for (const u of [CONFIG.pdfLocal, CONFIG.pdfLC]) {
+    try {
+      const r = await fetch(u, {cache:'no-store'}); if (!r.ok) continue;
+      const buf = await r.arrayBuffer(); if (buf.byteLength < 10000) continue;
+      if (await savePdfBuf(buf, u.split('/').pop())) { lcAutoBusy = false; if (['areaIntro', 'test', 'panel'].indexOf(V.name) >= 0) render(true); return; }
+    } catch (e) {}
+  }
+  lcAutoBusy = false;
+}
 document.getElementById('pdfin').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
   toast('Revisando el archivo…');
   try {
     const buf = await f.arrayBuffer();
-    const doc = await pdfOpen(buf.slice(0));
-    const off = await findOff(doc);
-    if (off == null) { doc.destroy(); toast('Ese archivo no es el cuadernillo de Lectura Crítica 2026 del Icfes. Revisa que sea el correcto.'); return; }
-    await idbPut('lc', {buf, name:f.name, off, at:Date.now()});
-    if (pdfDoc && pdfDoc !== doc) { try { pdfDoc.destroy(); } catch (x) {} }
-    pdfDoc = doc; S.prefs.lcPdf = {name:f.name, off, n:doc.numPages}; save(); render(true);
+    if (!(await savePdfBuf(buf, f.name))) { toast('Ese archivo no es el cuadernillo de Lectura Crítica 2026 del Icfes. Revisa que sea el correcto.'); return; }
+    render(true);
     toast('Listo. El cuadernillo quedó guardado en este celular.');
   } catch (err) {
     toast(err && err.message === 'nolib' ? 'No se pudo abrir el lector de PDF. Abre el simulador una vez con internet y vuelve a intentar.'
@@ -2622,6 +2665,7 @@ document.getElementById('pdfin').addEventListener('change', async e => {
 /* ---------- Inicio ---------- */
 load();
 setTimeout(prefetchVideo, 4000);
+setTimeout(autoLoadLC, 2500);
 if (S.active && !S.profiles[S.active]) S.active = null;
 Object.keys(S.profiles).forEach(id => { const p = S.profiles[id]; if (p && p.test && p.test.units && p.test.units.some(u => u.q.some(q => !QI[q]))) p.test = null; });
 V = {name: S.active ? 'panel' : 'home'};
